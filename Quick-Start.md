@@ -35,6 +35,7 @@ $ sudo apt-get install git
 Once you have a copy of Git installed on your system, getting the latest source for Canvas is as simple as checking out code from the repo, like so:
 
 ```
+~$ mkdir exempt; cd exempt; # because the virus scanner is configured to ignore this dir and it makes everything faster
 ~$ git clone https://github.com/instructure/canvas-lms.git canvas
 ~$ cd canvas
 ~$ git checkout stable
@@ -68,7 +69,7 @@ $ sudo apt-get install software-properties-common
 $ sudo add-apt-repository ppa:brightbox/ruby-ng
 $ sudo apt-get update
 $ sudo apt-get install ruby2.6 ruby2.6-dev zlib1g-dev libxml2-dev \
-                       libsqlite3-dev postgresql-9.5 libpq-dev \
+                       libsqlite3-dev postgresql-12.4 libpq-dev \
                        libxmlsec1-dev curl build-essential
 ```
 
@@ -115,7 +116,7 @@ $ ruby -v
 You also need Postgres and the [xmlsec library](http://www.aleksey.com/xmlsec/) installed. The easiest way to get these is via [homebrew](http://brew.sh/). Once you have homebrew installed, just run:
 
 ```
-$ brew install postgresql@9.5 node@10 xmlsec1
+$ brew install postgresql@12.4 node@10 xmlsec1
 ```
 
 ### Ruby Gems
