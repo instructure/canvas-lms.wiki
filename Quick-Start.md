@@ -34,7 +34,7 @@ $ sudo apt-get install git
 
 Once you have a copy of Git installed on your system, getting the latest source for Canvas is as simple as checking out code from the repo, like so:
 
-```
+```bash
 ~$ mkdir exempt; cd exempt; # because the virus scanner is configured to ignore this dir and it makes everything faster
 ~$ git clone https://github.com/instructure/canvas-lms.git canvas
 ~$ cd canvas
