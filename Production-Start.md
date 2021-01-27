@@ -122,7 +122,7 @@ $ sudo apt-get install ruby2.6 ruby2.6-dev zlib1g-dev libxml2-dev \
 Node.js installation:
 
 ```
-$ curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
+$ curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
 $ sudo apt-get install nodejs
 ```
 
@@ -144,7 +144,7 @@ $ ruby -v
 You also need Postgres and the [xmlsec library](http://www.aleksey.com/xmlsec/) installed. The easiest way to get these is via [homebrew](http://brew.sh/). Once you have homebrew installed, just run:
 
 ```
-$ brew install postgresql nodejs xmlsec1
+$ brew install postgresql@12 nodejs@12 xmlsec1
 ```
 
 ## Ruby Gems
