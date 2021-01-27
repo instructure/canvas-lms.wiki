@@ -86,7 +86,7 @@ Node.js installation:
 You need a newer version of Node.js then either 18.04 or 16.04 has.
 
 ```
-$ curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
+$ curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
 $ sudo apt-get install -y nodejs 
 ```
 
@@ -116,7 +116,7 @@ $ ruby -v
 You also need Postgres and the [xmlsec library](http://www.aleksey.com/xmlsec/) installed. The easiest way to get these is via [homebrew](http://brew.sh/). Once you have homebrew installed, just run:
 
 ```
-$ brew install postgresql@12 node@10 xmlsec1
+$ brew install postgresql@12 node@12 xmlsec1
 ```
 
 ### Ruby Gems
