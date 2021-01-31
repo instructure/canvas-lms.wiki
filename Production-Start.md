@@ -144,7 +144,7 @@ $ ruby -v
 You also need Postgres and the [xmlsec library](http://www.aleksey.com/xmlsec/) installed. The easiest way to get these is via [homebrew](http://brew.sh/). Once you have homebrew installed, just run:
 
 ```
-$ brew install postgresql@12 nodejs@12 xmlsec1
+$ brew install postgresql@12 nodejs@14 xmlsec1
 ```
 
 ## Ruby Gems
@@ -169,7 +169,7 @@ If your on Mac OS X Mavericks, the thrift gem may fail to build due to a [bug co
 ## Yarn Installation
 
 Canvas now prefers yarn instead of npm.
-(Note, as of 15Sep2018, the required yarn version is 1.10.1, specifically `sudo apt-get update && sudo apt-get install yarn=1.19.1-1`)
+(Note, as of 15Sep2018, the required yarn version is 1.19.1, specifically `sudo apt-get update && sudo apt-get install yarn=1.19.1-1`)
 
     sysadmin@appserver:/var/canvas$ curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
     sysadmin@appserver:/var/canvas$ echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
