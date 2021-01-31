@@ -122,7 +122,7 @@ $ sudo apt-get install ruby2.6 ruby2.6-dev zlib1g-dev libxml2-dev \
 Node.js installation:
 
 ```
-$ curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
+$ curl -sL https://deb.nodesource.com/setup_14.x | sudo -E bash -
 $ sudo apt-get install nodejs
 ```
 
@@ -169,11 +169,11 @@ If your on Mac OS X Mavericks, the thrift gem may fail to build due to a [bug co
 ## Yarn Installation
 
 Canvas now prefers yarn instead of npm.
-(Note, as of 15Sep2018, the required yarn version is 1.10.1, specifically `sudo apt-get update && sudo apt-get install yarn=1.10.1-1`)
+(Note, as of 15Sep2018, the required yarn version is 1.10.1, specifically `sudo apt-get update && sudo apt-get install yarn=1.19.1-1`)
 
     sysadmin@appserver:/var/canvas$ curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
     sysadmin@appserver:/var/canvas$ echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
-    sysadmin@appserver:/var/canvas$ sudo apt-get update && sudo apt-get install yarn=1.10.1-1
+    sysadmin@appserver:/var/canvas$ sudo apt-get update && sudo apt-get install yarn=1.19.1-1
 
 Also, make sure python is installed (needed for contextify package)
 
