@@ -310,7 +310,7 @@ We'll be using mod_rewrite, so you'll want to enable that.
 
     sysadmin@appserver:/var/canvas$ sudo a2enmod rewrite
 
-On Mac OS X you can simple use:
+On Mac OS X you can simply use:
 
     sysadmin@appserver:/var/canvas$ brew install passenger
 
