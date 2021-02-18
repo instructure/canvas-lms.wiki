@@ -81,12 +81,10 @@ $ sudo apt install ruby ruby-dev postgresql zlib1g-dev libxml2-dev libsqlite3-de
 
 > Note: In Ubuntu, in case you encounter any error such as E: Package 'postgresql-9.5' has no installation candidate, it may be because postgresql-9.5 is not available in that Ubuntu version. See https://www.postgresql.org/download/linux/ubuntu/
 
-Node.js installation:
-
-You need a newer version of Node.js then either 18.04 or 16.04 has.
+[Node.js installation](https://github.com/instructure/canvas-lms/blob/stable/package.json#L6):
 
 ```
-$ curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
+$ curl -sL https://deb.nodesource.com/setup_14.x | sudo -E bash -
 $ sudo apt-get install -y nodejs 
 ```
 
@@ -95,7 +93,7 @@ $ sudo apt-get install -y nodejs
 ```
 $ curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
 $ echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
-$ sudo apt-get update && sudo apt-get install yarn=1.10.1-1
+$ sudo apt-get update && sudo apt-get install yarn=1.19.1
 ```
 
 After installing Postgres, you will need to set your system username as a postgres superuser. You can do so by running the following commands:
@@ -116,7 +114,7 @@ $ ruby -v
 You also need Postgres and the [xmlsec library](http://www.aleksey.com/xmlsec/) installed. The easiest way to get these is via [homebrew](http://brew.sh/). Once you have homebrew installed, just run:
 
 ```
-$ brew install postgresql@12 node@12 xmlsec1
+$ brew install postgresql@12 node@14 xmlsec1
 ```
 
 ### Ruby Gems
