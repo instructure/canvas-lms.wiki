@@ -52,6 +52,77 @@ You can also download a tarball or zip file.
 
 Wherever you check out the code to, we're going to call that your application root. The application root is the folder that has folders such as _app_, _config_, and _script_. For the purposes of this tutorial, we'll assume your application root is _/home/user/canvas_.
 
+### GitHub Codespaces Setup
+
+If you're in the [GitHub Codespaces beta](https://github.com/features/codespaces), you can create a codespace that runs Canvas for you without having to install anything on your computer, which is useful if you do not have the ability to set it up manually. To start, you will need to [fork this repository](https://github.com/instructure/canvas-lms/fork) so you can create a codespace. Once complete, press the "code" button on the repo, select "Open with Codespaces" and then create a new codespace. GitHub will then start building your codespace for you, which might take a minute the first time.
+
+Once the codespace has been created, you will need to install the dependencies to start installing Canvas. This can be done by running the following commands:
+
+```sh
+sudo apt-get update
+sudo apt-get -y install ruby ruby-dev postgresql-12 zlib1g-dev libxml2-dev libsqlite3-dev libpq-dev libxmlsec1-dev curl build-essential
+```
+
+Once that has completed, then run the following commands (you can paste them directly into the integrated terminal if you want to):
+
+```sh
+sudo gem install bundle
+sudo gem install bundler -v 2.2.11
+sudo gem install nokogumbo scrypt sanitize
+sudo chown -R codespace:codespace ~/workspace/canvas-lms/
+sudo chown -R codespace:codespace /var/lib/gems/2.7.0/
+bundle _2.2.11_ install
+yarn install --pure-lockfile
+for config in amazon_s3 delayed_jobs domain file_store outgoing_mail security external_migration dynamic_settings database; \
+          do cp -v config/$config.yml.example config/$config.yml; done
+sudo chown -R codespace:codespace /var/lib/gems/2.7.0/
+bundle _2.2.11_ update
+bundle exec rails canvas:compile_assets
+sudo chown -R codespace:codespace /var/run/postgresql/
+export PGHOST=localhost
+/usr/lib/postgresql/12/bin/initdb ~/postgresql-data/ -E utf8
+/usr/lib/postgresql/12/bin/pg_ctl -D ~/postgresql-data/ -l ~/postgresql-data/server.log start
+/usr/lib/postgresql/12/bin/createdb canvas_development
+bundle exec rails db:initial_setup
+```
+
+**Note:** Once these commands are finished, the final command (`bundle exec rails db:initial_setup`) requires user input to setup login credentials for the admin user. If no prompt appears, make sure that errors didn't occur during the setup process that caused dependencies or gems to not install.
+
+Once you are finished with that, you will need to make some minor configuration changes. Go to the "Ports" tab next to the Terminal tab in GitHub Codespaces and copy the host from the automatically forwarded port (should look like `https://7af34f90-...`). Then, go to config/domain.yml in the Codespaces editor. Modify the `development` part to look like this:
+
+```yml
+development:
+  # Replace this with the domain your GitHub Codespace is accessible at.
+  domain: "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa-3000.apps.codespaces.githubusercontent.com"
+```
+
+Make sure that it does not start with `https://` or end with `/`. **Make sure to replace the `5432` with `3000`.** This specifies what port you are using for the web server.
+
+Then, save your changes to the file and run `bundle exec rails server` to start your Canvas instance. If everything is working, you should see `* Listening on http://127.0.0.1:3000` and be able to access the instance in your browser from clicking on the "Ports" tab and hitting the globe icon on the port with "3000". You should be able to login with the credentials you created in the script and access everything.
+
+#### When you are done using your instance (important to avoid data corruption)
+
+Codespaces automatically expire in 30 minutes, and they will sometimes shutdown, which can cause database corruption if the database is still running when it gets shutdown. Use the following commands to shutdown the database when you are ready to end it:
+
+```sh
+export PGHOST=localhost
+/usr/lib/postgresql/12/bin/pg_ctl stop -D ~/postgresql-data/
+```
+
+Then, press on the Settings icon in the bottom-left > Command Palette and then type in "Codespaces: Suspend Current Codespace". This will end your session and allow you to exit peacefully.
+
+#### Starting it again
+
+To start it again, you need to use the following commands:
+
+```sh
+export PGHOST=localhost
+/usr/lib/postgresql/12/bin/pg_ctl start -D ~/postgresql-data/
+bundle exec rails server
+```
+
+This should allow you to open your Canvas instance in your browser, provided you are logged in to GitHub while you do it. Your instance is now ready to be used for development and testing! You may want to take a look at all of the other sections in this guide, as they provide useful information that you might use to run tests and use other resources that might require additional setup.
+
 ## Dependency Installation
 
 Canvas requires Ruby 2.6 or greater. Ruby 2.7+ is not supported.
