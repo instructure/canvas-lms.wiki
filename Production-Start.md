@@ -124,7 +124,6 @@ Node.js installation:
 ```
 $ curl -sL https://deb.nodesource.com/setup_14.x | sudo -E bash -
 $ sudo apt-get install nodejs
-$ sudo npm install -g npm@latest
 ```
 
 After installing Postgres, you will need to set your system username as a postgres superuser. You can do so by running the following commands:
@@ -179,6 +178,10 @@ Canvas now prefers yarn instead of npm.
 Also, make sure python is installed (needed for contextify package)
 
     sysadmin@appserver:/var/canvas$ sudo apt-get install python
+
+And that `npm` is at the latest version (for auxiliary uses like `npx`):
+
+    sysadmin@appserver:/var/canvas$ npm install -g npm@latest
 
 Then install the node modules:
 
