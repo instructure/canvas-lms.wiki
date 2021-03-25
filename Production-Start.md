@@ -124,6 +124,7 @@ Node.js installation:
 ```
 $ curl -sL https://deb.nodesource.com/setup_14.x | sudo -E bash -
 $ sudo apt-get install nodejs
+$ sudo npm install -g npm@latest
 ```
 
 After installing Postgres, you will need to set your system username as a postgres superuser. You can do so by running the following commands:
