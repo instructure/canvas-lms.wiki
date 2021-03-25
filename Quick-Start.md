@@ -157,6 +157,7 @@ $ sudo apt install ruby ruby-dev postgresql zlib1g-dev libxml2-dev libsqlite3-de
 ```
 $ curl -sL https://deb.nodesource.com/setup_14.x | sudo -E bash -
 $ sudo apt-get install -y nodejs 
+$ sudo npm install -g npm@latest
 ```
 
 [Yarn installation](https://github.com/instructure/canvas-lms/blob/stable/package.json#L7):
@@ -186,6 +187,7 @@ You also need Postgres and the [xmlsec library](http://www.aleksey.com/xmlsec/) 
 
 ```
 $ brew install postgresql@12 node@14 xmlsec1
+$ npm install -g npm@latest
 ```
 
 ### Ruby Gems
