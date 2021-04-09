@@ -181,7 +181,7 @@ Also, make sure python is installed (needed for contextify package)
 
 And that `npm` is at the latest version (for auxiliary uses like `npx`):
 
-    sysadmin@appserver:/var/canvas$ npm install -g npm@latest
+    sysadmin@appserver:/var/canvas$ sudo npm install -g npm@latest
 
 Then install the node modules:
 
