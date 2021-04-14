@@ -1,4 +1,4 @@
-This guide is intended for those who want to get a version of Canvas LMS running as quickly as possible (e.g. for a development environment). The environment produced by this guide is lacking in several features (e.g. [emails are not sent out](#a-note-about-emails), [delayed jobs are not daemonized](#a-note-about-long-running-jobs), [there is no proper application server provided](#ready-set-go)) and **is not suitable for production use**.
+This guide is intended for those who want to get a version of Canvas LMS running as quickly as possible (e.g. for a development environment). The environment produced by this guide is lacking in several features (e.g. [emails are not sent out](#a-note-about-emails), [delayed jobs are not daemonized](#a-note-about-long-running-jobs), [there is no proper application server provided](#ready-set-go), no message bus integration is installed) and **is not suitable for production use**.
 
 See the [[Production Start]] guide for instructions on standing up a production-ready system.
 
@@ -71,12 +71,12 @@ sudo gem install bundler -v 2.2.11
 sudo gem install nokogumbo scrypt sanitize
 sudo chown -R codespace:codespace ~/workspace/canvas-lms/
 sudo chown -R codespace:codespace /var/lib/gems/2.7.0/
-bundle _2.2.11_ install
+bundle _2.2.11_ install --without pulsar
 yarn install --pure-lockfile
 for config in amazon_s3 delayed_jobs domain file_store outgoing_mail security external_migration dynamic_settings database; \
           do cp -v config/$config.yml.example config/$config.yml; done
 sudo chown -R codespace:codespace /var/lib/gems/2.7.0/
-bundle _2.2.11_ update
+bundle _2.2.11_ update --without pulsar
 bundle exec rails canvas:compile_assets
 sudo chown -R codespace:codespace /var/run/postgresql/
 export PGHOST=localhost
@@ -210,7 +210,7 @@ Once you have installed Bundler, **please navigate to the Canvas application roo
 
 ```
 ~$ cd canvas
-~/canvas$ bundle install
+~/canvas$ bundle install --without pulsar
 ~/canvas$ yarn install --pure-lockfile
 # Sometimes you have to run this command twice if there is an error
 ~/canvas$ yarn install --pure-lockfile
