@@ -156,7 +156,11 @@ Most of Canvas' dependencies are Ruby Gems. Ruby Gems are a Ruby-specific packag
 Canvas uses Bundler as an additional layer on top of Ruby Gems to manage versioned dependencies. Bundler is great!
 
     sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.1.4
-    sysadmin@appserver:/var/canvas$ bundle _2.1.4_ install --path vendor/bundle
+    sysadmin@appserver:/var/canvas$ bundle _2.1.4_ install --without pulsar --path vendor/bundle
+
+#### Note on Pulsar usage
+
+Canvas is in the process of being configurable to work with the Apache Pulsar pub/sub system, but doesn't require it yet.  You can continue to safely use the "--without pulsar" flag as above right now to avoid having to compile any extensions that your canvas install isn't going to use.
 
 ### Note on Mac OS X Mavericks
 
@@ -164,7 +168,7 @@ If your on Mac OS X Mavericks, the thrift gem may fail to build due to a [bug co
 
     sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 1.13.6
     sysadmin@appserver:/var/canvas$ bundle config build.thrift --with-cppflags='-D_FORTIFY_SOURCE=0'
-    sysadmin@appserver:/var/canvas$ bundle _1.13.6_ install --path vendor/bundle
+    sysadmin@appserver:/var/canvas$ bundle _1.13.6_ install --without pulsar --path vendor/bundle
 
 ## Yarn Installation
 
