@@ -124,6 +124,7 @@ Node.js installation:
 ```
 $ curl -sL https://deb.nodesource.com/setup_14.x | sudo -E bash -
 $ sudo apt-get install nodejs
+$ sudo npm install -g npm@latest
 ```
 
 After installing Postgres, you will need to set your system username as a postgres superuser. You can do so by running the following commands:
@@ -156,11 +157,7 @@ Most of Canvas' dependencies are Ruby Gems. Ruby Gems are a Ruby-specific packag
 Canvas uses Bundler as an additional layer on top of Ruby Gems to manage versioned dependencies. Bundler is great!
 
     sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.1.4
-    sysadmin@appserver:/var/canvas$ bundle _2.1.4_ install --without pulsar --path vendor/bundle
-
-#### Note on Pulsar usage
-
-Canvas is in the process of being configurable to work with the Apache Pulsar pub/sub system, but doesn't require it yet.  You can continue to safely use the "--without pulsar" flag as above right now to avoid having to compile any extensions that your canvas install isn't going to use.
+    sysadmin@appserver:/var/canvas$ bundle _2.1.4_ install --path vendor/bundle
 
 ### Note on Mac OS X Mavericks
 
@@ -168,7 +165,7 @@ If your on Mac OS X Mavericks, the thrift gem may fail to build due to a [bug co
 
     sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 1.13.6
     sysadmin@appserver:/var/canvas$ bundle config build.thrift --with-cppflags='-D_FORTIFY_SOURCE=0'
-    sysadmin@appserver:/var/canvas$ bundle _1.13.6_ install --without pulsar --path vendor/bundle
+    sysadmin@appserver:/var/canvas$ bundle _1.13.6_ install --path vendor/bundle
 
 ## Yarn Installation
 
@@ -182,10 +179,6 @@ Canvas now prefers yarn instead of npm.
 Also, make sure python is installed (needed for contextify package)
 
     sysadmin@appserver:/var/canvas$ sudo apt-get install python
-
-And that `npm` is at the latest version (for auxiliary uses like `npx`):
-
-    sysadmin@appserver:/var/canvas$ sudo npm install -g npm@latest
 
 Then install the node modules:
 
