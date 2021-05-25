@@ -159,7 +159,7 @@ Canvas uses Bundler as an additional layer on top of Ruby Gems to manage version
     sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.2.15
     sysadmin@appserver:/var/canvas$ bundle _2.2.15_ install --without pulsar --path vendor/bundle
 
-Note on Pulsar usage
+**Note on Pulsar usage**
 
 Canvas is in the process of being configurable to work with the Apache Pulsar pub/sub system, but doesn't require it yet. You can continue to safely use the "--without pulsar" flag as above right now to avoid having to compile any extensions that your canvas install isn't going to use.
 
