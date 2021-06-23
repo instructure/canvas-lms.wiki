@@ -44,7 +44,7 @@ $.ajax ENV.TOPIC.URL
 
 ### Don't `return false` inside of jQuery event callbacks
 
-Be explicit about what you are wanting to do. Usually, you just want to `e.preventDefault()` if you are handling a click on something (so it doesn't follow the link). If you do `e.stopPropigation()`, put an inline comment of why, and only do it if you really have to.
+Be explicit about what you are wanting to do. Usually, you just want to `e.preventDefault()` if you are handling a click on something (so it doesn't follow the link). If you do `e.stopPropagation()`, put an inline comment of why, and only do it if you really have to.
 
 another pattern is to do
 
