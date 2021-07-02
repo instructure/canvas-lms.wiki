@@ -186,7 +186,7 @@ Also, make sure python is installed (needed for contextify package)
 
 Then install the node modules:
 
-    sysadmin@appserver:/var/canvas$ yarn install
+    sysadmin@appserver:/var/canvas$ sudo yarn install
 
 # Canvas default configuration
 
