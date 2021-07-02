@@ -156,8 +156,8 @@ Most of Canvas' dependencies are Ruby Gems. Ruby Gems are a Ruby-specific packag
 
 Canvas uses Bundler as an additional layer on top of Ruby Gems to manage versioned dependencies. Bundler is great!
 
-    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.2.15
-    sysadmin@appserver:/var/canvas$ bundle _2.2.15_ install --without pulsar --path vendor/bundle
+    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.2.19
+    sysadmin@appserver:/var/canvas$ bundle _2.2.19_ install --without pulsar --path vendor/bundle
 
 **Note on Pulsar usage**
 
