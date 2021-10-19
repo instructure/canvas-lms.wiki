@@ -125,7 +125,7 @@ This should allow you to open your Canvas instance in your browser, provided you
 
 ## Dependency Installation
 
-Canvas requires Ruby 2.6 or greater. Ruby 2.7+ is not supported.
+Canvas requires Ruby 2.7 or greater. Ruby 3.0+ is not supported.
 
 ### External Dependencies
 
@@ -133,24 +133,24 @@ Canvas requires Ruby 2.6 or greater. Ruby 2.7+ is not supported.
 
 We now need to install the Ruby libraries and packages that Canvas needs. On Debian/Ubuntu, there are a few packages you're going to need to install. Depending on the currently-required version of Ruby and whether it is available from your version of Debian/Ubuntu, additional steps may be required to install Ruby (such as using a Ruby environment manager like `rbenv`).
 
-On Ubuntu 16.04 you need a PPA to get Ruby 2.6
+If you're on an older version of Ubuntu, you can use a PPA to install ruby:
 
 ```
 $ sudo apt-get install software-properties-common
 $ sudo add-apt-repository ppa:brightbox/ruby-ng
 $ sudo apt-get update
-$ sudo apt-get install ruby2.6 ruby2.6-dev zlib1g-dev libxml2-dev \
+$ sudo apt-get install ruby2.7 ruby2.7-dev zlib1g-dev libxml2-dev \
                        libsqlite3-dev postgresql-12.4 libpq-dev \
                        libxmlsec1-dev curl build-essential
 ```
 
-On Ubuntu 18.04 LTS (Debian 10 should be similar) you can simply do:
+On Ubuntu 20.04LTS (Debian 11 should be similar) you can simply do:
 ```
 $ sudo apt-get update
 $ sudo apt install ruby ruby-dev postgresql zlib1g-dev libxml2-dev libsqlite3-dev libpq-dev libxmlsec1-dev curl build-essential
 ```
 
-> Note: In Ubuntu, in case you encounter any error such as E: Package 'postgresql-9.5' has no installation candidate, it may be because postgresql-9.5 is not available in that Ubuntu version. See https://www.postgresql.org/download/linux/ubuntu/
+> Note: In Ubuntu, in case you encounter any error such as E: Package 'postgresql-12.4' has no installation candidate, it may be because postgresql-12.4 is not available in that Ubuntu version. See https://www.postgresql.org/download/linux/ubuntu/
 
 [Node.js installation](https://github.com/instructure/canvas-lms/blob/stable/package.json#L6):
 
@@ -177,7 +177,7 @@ sudo -u postgres psql -c "alter user $USER with superuser" postgres
 
 ### macOS
 
-For macOS, you'll need to install the [Command Line Tools for Xcode](http://developer.apple.com/downloads), and make sure you have Ruby 2.6. You can find out what version of Ruby your Mac came with by running:
+For macOS, you'll need to install the [Command Line Tools for Xcode](http://developer.apple.com/downloads), and make sure you have Ruby 2.7. You can find out what version of Ruby your Mac came with by running:
 
 ```
 $ ruby -v
