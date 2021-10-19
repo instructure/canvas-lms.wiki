@@ -97,13 +97,13 @@ As an example:
 
 # Dependency Installation
 
-Canvas now requires Ruby 2.6, as of the 2020-10-07 release. Ruby 2.7+ support is untested.
+Canvas now requires Ruby 2.7, as of the 2021-11-10 release. Ruby 3.0+ support is untested.
 
 ## External dependencies
 
 ### Debian/Ubuntu
 
-We now need to install the Ruby libraries and packages that Canvas needs. On Debian/Ubuntu, there are a few packages you're going to need to install. If you're running Ubuntu, you'll need to add a PPA in order to get the required Ruby version, by using the following commands:
+We now need to install the Ruby libraries and packages that Canvas needs. On Debian/Ubuntu, there are a few packages you're going to need to install. If you're running Ubuntu, you may need to add a PPA in order to get the required Ruby version, by using the following commands:
 
 ```
 $ sudo apt-get install software-properties-common
@@ -111,10 +111,10 @@ $ sudo add-apt-repository ppa:brightbox/ruby-ng
 $ sudo apt-get update
 ```
 
-Now, We install Ruby 2.6 via the following command:
+Now, We install Ruby 2.7 via the following command:
 
 ```
-$ sudo apt-get install ruby2.6 ruby2.6-dev zlib1g-dev libxml2-dev \
+$ sudo apt-get install ruby2.7 ruby2.7-dev zlib1g-dev libxml2-dev \
                        libsqlite3-dev postgresql libpq-dev \
                        libxmlsec1-dev curl make g++
 ```
@@ -136,7 +136,7 @@ sudo -u postgres psql -c "alter user $USER with superuser" postgres
 
 ### Mac OS X
 
-For OS X, you'll need to install the [Command Line Tools for Xcode](http://developer.apple.com/downloads), and make sure you have Ruby 2.1. You can find out what version of Ruby your Mac came with by running:
+For OS X, you'll need to install the [Command Line Tools for Xcode](http://developer.apple.com/downloads), and make sure you have Ruby 2.7. You can find out what version of Ruby your Mac came with by running:
 
 ```
 $ ruby -v
