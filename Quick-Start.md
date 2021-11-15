@@ -331,7 +331,7 @@ If you want to test your installation, you'll also need to create a test databas
 
 ```
 psql -c 'CREATE USER canvas' -d postgres
-psql -c 'ALTER USER canvas CREATEDB' -d postgres
+psql -c 'ALTER USER canvas CREATEDB CREATEROLE' -d postgres
 createdb -U canvas canvas_test
 psql -c 'GRANT ALL PRIVILEGES ON DATABASE canvas_test TO canvas' -d canvas_test
 psql -c 'GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO canvas' -d canvas_test
