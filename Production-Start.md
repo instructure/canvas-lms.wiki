@@ -310,13 +310,13 @@ Passenger will choose the user to run the application based on the ownership set
 You're now going to need to set up the webserver. We're going to use [Apache](http://httpd.apache.org/) and [Passenger](https://www.phusionpassenger.com/) to serve the Canvas content. Before proceeding, you'll need to [add the Phusion Passenger APT repository](https://www.phusionpassenger.com/library/install/apache/install/), which contains the `passenger` package. 
 
 Add the key for the Phusion repository and HTTPS support for the package manager.
-`     sysadmin@appserver:/var/canvas$ sudo apt install dirmngr GnuPG`
-`     sysadmin@appserver:/var/canvas$ sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 561F9B9CAC40B2F7`
-`     sysadmin@appserver:/var/canvas$ sudo apt install apt-transport-https ca-certificates`
+    sysadmin@appserver:/var/canvas$ sudo apt install dirmngr gnupg
+    sysadmin@appserver:/var/canvas$ sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 561F9B9CAC40B2F7
+    sysadmin@appserver:/var/canvas$ sudo apt install apt-transport-https ca-certificates
 
 Add the Phusion repository and update the package manager. The bionic in the first command corresponds to the code name for Ubuntu 20.04.
-`     sysadmin@appserver:/var/canvas$ sudo sh -c 'echo deb https://oss-binaries.phusionpassenger.com/apt/passenger bionic main > /etc/apt/sources.list.d/passenger.list'`
-`     sysadmin@appserver:/var/canvas$ sudo apt update`
+    sysadmin@appserver:/var/canvas$ sudo sh -c 'echo deb https://oss-binaries.phusionpassenger.com/apt/passenger bionic main > /etc/apt/sources.list.d/passenger.list'
+    sysadmin@appserver:/var/canvas$ sudo apt update
 After you've installed the repository, you'll need to install the apache and passenger packages. If you are on Debian/Ubuntu, you can do this quickly by typing:
 
     sysadmin@appserver:/var/canvas$ sudo apt-get install passenger libapache2-mod-passenger apache2
