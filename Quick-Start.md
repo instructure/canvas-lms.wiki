@@ -71,12 +71,12 @@ sudo gem install bundler -v 2.2.11
 sudo gem install nokogumbo scrypt sanitize
 sudo chown -R codespace:codespace ~/workspace/canvas-lms/
 sudo chown -R codespace:codespace /var/lib/gems/2.7.0/
-bundle _2.2.11_ install --without pulsar
+bundle _2.2.11_ install
 yarn install --pure-lockfile
 for config in amazon_s3 delayed_jobs domain file_store outgoing_mail security external_migration dynamic_settings database; \
           do cp -v config/$config.yml.example config/$config.yml; done
 sudo chown -R codespace:codespace /var/lib/gems/2.7.0/
-bundle _2.2.11_ update --without pulsar
+bundle _2.2.11_ update
 bundle exec rails canvas:compile_assets
 sudo chown -R codespace:codespace /var/run/postgresql/
 export PGHOST=localhost
@@ -210,7 +210,7 @@ Once you have installed Bundler, **please navigate to the Canvas application roo
 
 ```
 ~$ cd canvas
-~/canvas$ bundle install --without pulsar
+~/canvas$ bundle install
 ~/canvas$ yarn install --pure-lockfile
 # Sometimes you have to run this command twice if there is an error
 ~/canvas$ yarn install --pure-lockfile
