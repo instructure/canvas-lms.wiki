@@ -88,7 +88,7 @@ bundle exec rails db:initial_setup
 
 **Note:** Once these commands are finished, the final command (`bundle exec rails db:initial_setup`) requires user input to setup login credentials for the admin user. If no prompt appears, make sure that errors didn't occur during the setup process that caused dependencies or gems to not install.
 
-Once you are finished with that, you will need to make some minor configuration changes. Go to the "Ports" tab next to the Terminal tab in GitHub Codespaces and copy the host from the automatically forwarded port (should look like `https://7af34f90-...`). Then, go to config/domain.yml in the Codespaces editor. Modify the `development` part to look like this:
+Once you are finished with that, you will need to make some minor configuration changes. Go to the "Ports" tab next to the Terminal tab in GitHub Codespaces and copy the host from the automatically forwarded port (should look like `https://7af34f90-...`). Then, go to `config/domain.yml` in the Codespaces editor. Modify the `development` part to look like this:
 
 ```yml
 development:
