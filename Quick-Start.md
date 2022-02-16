@@ -67,22 +67,22 @@ Once that has completed, then run the following commands (you can paste them dir
 
 ```sh
 sudo gem install bundle
-sudo gem install bundler -v 2.2.11
-sudo gem install nokogumbo scrypt sanitize
-sudo chown -R codespace:codespace ~/workspace/canvas-lms/
+sudo gem install bundler -v 2.2.17
+sudo gem install nokogumbo scrypt sanitize ruby-debug-ide
+sudo chown -R codespace:codespace /workspaces/canvas-lms/
 sudo chown -R codespace:codespace /var/lib/gems/2.7.0/
-bundle _2.2.11_ install
+bundle _2.2.17_ install
 yarn install --pure-lockfile
 for config in amazon_s3 delayed_jobs domain file_store outgoing_mail security external_migration dynamic_settings database; \
           do cp -v config/$config.yml.example config/$config.yml; done
 sudo chown -R codespace:codespace /var/lib/gems/2.7.0/
-bundle _2.2.11_ update
-bundle exec rails canvas:compile_assets
+bundle _2.2.17_ update
 sudo chown -R codespace:codespace /var/run/postgresql/
 export PGHOST=localhost
 /usr/lib/postgresql/12/bin/initdb ~/postgresql-data/ -E utf8
 /usr/lib/postgresql/12/bin/pg_ctl -D ~/postgresql-data/ -l ~/postgresql-data/server.log start
 /usr/lib/postgresql/12/bin/createdb canvas_development
+bundle exec rails canvas:compile_assets
 bundle exec rails db:initial_setup
 ```
 
@@ -91,7 +91,7 @@ bundle exec rails db:initial_setup
 - If asset compilation fails, you may be running into memory limits, in which case you may need to [change to a larger machine type](https://docs.github.com/en/codespaces/customizing-your-codespace/changing-the-machine-type-for-your-codespace).
 - Once these commands are finished, the final command (`bundle exec rails db:initial_setup`) requires user input to setup login credentials for the admin user. If no prompt appears, make sure that errors didn't occur during the setup process that caused dependencies or gems to not install.
 
-Once you are finished with that, you will need to make some minor configuration changes. Go to the "Ports" tab next to the Terminal tab in GitHub Codespaces and copy the host from the automatically forwarded port (should look like `https://7af34f90-...`). Then, go to `config/domain.yml` in the Codespaces editor. Modify the `development` part to look like this:
+Once you are finished with that, you will need to make some minor configuration changes if you are using Codespaces in a browser, and not via VS Code. Go to the "Ports" tab next to the Terminal tab in GitHub Codespaces and copy the host from the automatically forwarded port (should look like `https://7af34f90-...`). Then, go to `config/domain.yml` in the Codespaces editor. Modify the `development` part to look like this:
 
 ```yml
 development:
