@@ -24,18 +24,18 @@ There are a number of things to keep in mind when upgrading the source code for 
 For the most part, it is easiest to upgrade Canvas if you have kept your Canvas source code in a Git repository. Then, you can simply run
 
 ```
-git fetch && git reset --hard origin/stable
+git fetch && git reset --hard origin/prod
 ```
 
 or some equivalent Git command.
 
-Please note that this command will remove any staged or committed changes that you have made to your local repository. However, if you have a checkout of our stable branch from 2011-08-06 or later, you can also do
+Please note that this command will remove any staged or committed changes that you have made to your local repository. However, if you have a checkout of our prod branch from 2011-08-06 or later, you can also do
 
 ```
 git fetch && git pull --rebase
 ```
 
-to safely update your stable branch and keep your changes. Prior to 2011-08-06 we were force pushing divergent branches to stable (sorry) so `git pull --rebase` would give you conflicts.
+to safely update your prod branch and keep your changes. Prior to 2011-08-06 we were force pushing divergent branches to prod (sorry) so `git pull --rebase` would give you conflicts.
 
 ## Configuration and locally stored files
 
