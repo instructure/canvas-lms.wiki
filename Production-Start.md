@@ -61,14 +61,14 @@ Once you have a copy of Git installed on your system, getting the latest source 
 
     sysadmin@appserver:~$ git clone https://github.com/instructure/canvas-lms.git canvas
     sysadmin@appserver:~$ cd canvas
-    sysadmin@appserver:~$ git checkout stable
+    sysadmin@appserver:~$ git checkout prod
 
 ## Using a Tarball or a Zip
 
 You can also download a tarball or zipfile.
 
-- [Canvas Tarball](https://github.com/instructure/canvas-lms/archive/stable.tar.gz)
-- [Canvas Zip](https://github.com/instructure/canvas-lms/archive/stable.zip)
+- [Canvas Tarball](https://github.com/instructure/canvas-lms/archive/prod.tar.gz)
+- [Canvas Zip](https://github.com/instructure/canvas-lms/archive/prod.zip)
 
 # Code installation
 
@@ -482,7 +482,7 @@ After installing redis, start the server. There are multiple options for doing t
 
 To run it manually from a Homebrew installation, run the command: `redis-server /usr/local/etc/redis.conf`.
 
-Now we need to go back to your canvas-lms directory and edit the configuration. Inside the config folder, we're going to copy [cache_store.yml.example](https://github.com/instructure/canvas-lms/blob/stable/config/cache_store.yml.example) and edit it:
+Now we need to go back to your canvas-lms directory and edit the configuration. Inside the config folder, we're going to copy [cache_store.yml.example](https://github.com/instructure/canvas-lms/blob/prod/config/cache_store.yml.example) and edit it:
 
     sysadmin@appserver:/var/canvas$ cd /var/canvas/
     sysadmin@appserver:/var/canvas$ sudo cp config/cache_store.yml.example config/cache_store.yml
@@ -501,7 +501,7 @@ production:
   cache_store: redis_store
 ```
 
-Then specify your redis instance information in `redis.yml`, by coping and editing [redis.yml.example](https://github.com/instructure/canvas-lms/blob/stable/config/redis.yml.example):
+Then specify your redis instance information in `redis.yml`, by coping and editing [redis.yml.example](https://github.com/instructure/canvas-lms/blob/prod/config/redis.yml.example):
 
     sysadmin@appserver:/var/canvas$ cd /var/canvas/
     sysadmin@appserver:/var/canvas$ sudo cp config/redis.yml.example config/redis.yml
@@ -547,7 +547,7 @@ sysadmin@appserver:/var/canvas$ sudo /etc/init.d/canvas_init start
 
 # Rich Content Editor
 
-Canvas includes a new rich content editor component to support a consistent editor experience across multiple applications in the Canvas ecosystem. To make use of this component you need to run a supporting API server. See the [Canvas RCE API Documentation](https://github.com/instructure/canvas-rce-api/blob/master/README.md) for information on running the service and configuring Canvas to make use of it. Starting July 14, 2018, the `stable` branch of `canvas-lms` will require this service to be running and configured for full rich content editing functionality.
+Canvas includes a new rich content editor component to support a consistent editor experience across multiple applications in the Canvas ecosystem. To make use of this component you need to run a supporting API server. See the [Canvas RCE API Documentation](https://github.com/instructure/canvas-rce-api/blob/master/README.md) for information on running the service and configuring Canvas to make use of it. Starting July 14, 2018, the `prod` branch of `canvas-lms` will require this service to be running and configured for full rich content editing functionality.
 
 # Ready, set, go!
 
