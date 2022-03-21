@@ -38,15 +38,15 @@ Once you have a copy of Git installed on your system, getting the latest source 
 $ mkdir ~/exempt; cd ~/exempt # because the virus scanner is configured to ignore this dir and it makes everything faster
 $ git clone https://github.com/instructure/canvas-lms.git canvas
 $ cd canvas
-$ git checkout stable
+$ git checkout prod
 ```
 
 #### Using a Tarball or a Zip Download
 
 You can also download a tarball or zip file.
 
-- [Canvas Tarball](http://github.com/instructure/canvas-lms/tarball/stable)
-- [Canvas Zip](http://github.com/instructure/canvas-lms/zipball/stable)
+- [Canvas Tarball](http://github.com/instructure/canvas-lms/tarball/prod)
+- [Canvas Zip](http://github.com/instructure/canvas-lms/zipball/prod)
 
 #### Application root
 
@@ -155,7 +155,7 @@ $ sudo apt install ruby ruby-dev postgresql zlib1g-dev libxml2-dev libsqlite3-de
 
 > Note: In Ubuntu, in case you encounter any error such as E: Package 'postgresql-12.4' has no installation candidate, it may be because postgresql-12.4 is not available in that Ubuntu version. See https://www.postgresql.org/download/linux/ubuntu/
 
-[Node.js installation](https://github.com/instructure/canvas-lms/blob/stable/package.json#L6):
+[Node.js installation](https://github.com/instructure/canvas-lms/blob/prod/package.json#L6):
 
 ```
 $ curl -sL https://deb.nodesource.com/setup_14.x | sudo -E bash -
@@ -163,7 +163,7 @@ $ sudo apt-get install -y nodejs
 $ sudo npm install -g npm@latest
 ```
 
-[Yarn installation](https://github.com/instructure/canvas-lms/blob/stable/package.json#L7):
+[Yarn installation](https://github.com/instructure/canvas-lms/blob/prod/package.json#L7):
 
 ```
 $ curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
