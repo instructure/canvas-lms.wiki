@@ -67,16 +67,16 @@ Once that has completed, then run the following commands (you can paste them dir
 
 ```sh
 sudo gem install bundle
-sudo gem install bundler -v 2.2.17
+sudo gem install bundler:2.2.3
 sudo gem install nokogumbo scrypt sanitize ruby-debug-ide
 sudo chown -R codespace:codespace /workspaces/canvas-lms/
 sudo chown -R codespace:codespace /var/lib/gems/2.7.0/
-bundle _2.2.17_ install
+bundle _2.2.33_ install
 yarn install --pure-lockfile
 for config in amazon_s3 delayed_jobs domain file_store outgoing_mail security external_migration dynamic_settings database; \
           do cp -v config/$config.yml.example config/$config.yml; done
 sudo chown -R codespace:codespace /var/lib/gems/2.7.0/
-bundle _2.2.17_ update
+bundle _2.2.33_ update
 sudo chown -R codespace:codespace /var/run/postgresql/
 export PGHOST=localhost
 /usr/lib/postgresql/12/bin/initdb ~/postgresql-data/ -E utf8
