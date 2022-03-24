@@ -67,7 +67,7 @@ Once that has completed, then run the following commands (you can paste them dir
 
 ```sh
 sudo gem install bundle
-sudo gem install bundler:2.2.3
+sudo gem install bundler:2.2.33
 sudo gem install nokogumbo scrypt sanitize ruby-debug-ide
 sudo chown -R codespace:codespace /workspaces/canvas-lms/
 sudo chown -R codespace:codespace /var/lib/gems/2.7.0/
