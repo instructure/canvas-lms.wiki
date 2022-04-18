@@ -8,6 +8,7 @@ If at a later time you do want to migrate from your own installation to Canvas C
 
 - [[Quick Start]]
 - [[Production Start]]
+- [[Production Start (Chinese Verson)]]
 
 ## Installation Help
 
