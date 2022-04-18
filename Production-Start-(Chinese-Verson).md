@@ -1,6 +1,6 @@
 ## Canvas 产品部署手册
 
-> 翻译者：https://github.com/Musicminion                    联系方式：zhangziqian@sjtu.edu.cn
+> 翻译者：[Musicminion](https://github.com/Musicminion)                    联系方式：zhangziqian@sjtu.edu.cn
 >
 > 由于时间原因，部分内容机器翻译可能不准确，欢迎修改提出 issue，本文档处于动态更新中 ······
 >
