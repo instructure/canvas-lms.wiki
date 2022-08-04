@@ -267,7 +267,17 @@ Once your database is configured, and assets are installed, we need to actually 
 
     sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake db:initial_setup
 
-Note that this initial setup will interactively prompt you to create an administrator account, the name for the default account, and whether to submit usage data to Instructure. The prompts can be "pre-filled" by setting the following environment variables:
+Note (2022-Aug-04): A few issues exist in the initial setup script that can be worked around using the following commands:
+
+```
+sysadmin@appserver:/var/canvas$ mv db/migrate/20210823222355_change_immersive_reader_allowed_on_to_on.rb .
+sysadmin@appserver:/var/canvas$ mv db/migrate/20210812210129_add_singleton_column.rb db/migrate/20111111214311_add_singleton_column.rb
+sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake db:initial_setup
+sysadmin@appserver:/var/canvas$ mv 20210823222355_change_immersive_reader_allowed_on_to_on.rb db/migrate/.
+sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake db:migrate
+```
+
+Also note that this initial setup will interactively prompt you to create an administrator account, the name for the default account, and whether to submit usage data to Instructure. The prompts can be "pre-filled" by setting the following environment variables:
 
 | Environment Variable        | Value(s) supported                                         |
 | --------------------------- | ---------------------------------------------------------- |
