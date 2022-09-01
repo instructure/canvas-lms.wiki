@@ -221,13 +221,16 @@ Once you have installed Bundler, **please navigate to the Canvas application roo
 ~/canvas$ yarn install --pure-lockfile
 ```
 
-If you're on macOS Mavericks or macOS Yosemite and hit an error with the thrift gem, you might have to set the following bundler flag and then run bundle install again (see https://issues.apache.org/jira/browse/THRIFT-2219):
+### Known issues:
+#### **thrift gem**
+
+* If you're on macOS Mavericks or macOS Yosemite and hit an error with the thrift gem, you might have to set the following bundler flag and then run bundle install again (see https://issues.apache.org/jira/browse/THRIFT-2219):
 
 ```
 ~/canvas$ bundle config build.thrift --with-cppflags='-D_FORTIFY_SOURCE=0'
 ```
 
-If you are on El Capitan and encounter an error with the thrift gem that has something like the following in the text.
+* If you are on El Capitan and encounter an error with the thrift gem that has something like the following in the text.
 
 ```
 compact_protocol.c:431:41: error: shifting a negative signed value is undefined [-Werror,-Wshift-negative-value]
@@ -241,7 +244,19 @@ gem install thrift -v 0.8.0 -- --with-cppflags=\"-D_FORTIFY_SOURCE=0 -Wno-shift-
 
 The problem is the clang got updated in El Capitan and some of the flags cause problems now on install for the old version of thrift.
 
-If you hit an error with the eventmachine gem, you might have to set the following bundler flag and then run bundle install again:
+* If you get the following error during `bundle install`:
+```
+An error occurred while installing thrift (0.9.3.0), and Bundler cannot continue.
+Make sure that `gem install thrift -v '0.9.3.0' --source 'https://rubygems.org/'` succeeds before bundling.
+```
+Install separately the `thrift` gem using the following command and restart `bundle install`:
+```
+gem install thrift -v '0.9.3.0' -- --with-cppflags="-Wno-compound-token-split-by-macro"
+```
+
+#### **eventmachine gem**
+
+* If you hit an error with the eventmachine gem, you might have to set the following bundler flag and then run bundle install again:
 
 ```
 ~/canvas$ bundle config build.eventmachine --with-cppflags=-I/usr/local/opt/openssl/include
