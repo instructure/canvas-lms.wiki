@@ -4,7 +4,7 @@ In order for us to continue to dual-license our Canvas product to best serve all
 
 ## Translations
 
-If you would like to contribute a translation change, please submit it through our translation service [Transifex](https://www.transifex.com/instructure/canvas-lms).
+If you would like to contribute a translation change, please submit it through our translation service [Transifex](https://explore.transifex.com/instructure/canvas-crowdsource/).
 
 ## Contributor Guidelines
 
