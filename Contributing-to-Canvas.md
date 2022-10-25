@@ -12,7 +12,7 @@ If you would like to contribute a translation change, please submit it through o
 - [[Style Guides|Code-Styleguides]]
 - [[Reporting Issues]]
 
-See [CONTRIBUTING.md](https://github.com/instructure/canvas-lms/blob/stable/CONTRIBUTING.md) and [[FAQ]] for additional details about contributing.
+See [CONTRIBUTING.md](https://github.com/instructure/canvas-lms/blob/master/CONTRIBUTING.md) and [[FAQ]] for additional details about contributing.
 
 ## Developing on Canvas
 
