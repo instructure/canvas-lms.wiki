@@ -16,7 +16,7 @@ Other factors that should be considered:
 - Must remain performant under heavy load.
 - Must work in a multi-tenant environment. More on that in a minute, but basically enhancements should be built using the Plugin architecture of Canvas.
 - Must be accessible to screen readers and other assistive technology devices.
-- Should follow our [coding style](Style-Guides).
+- Should follow our [coding style](Code-Styleguides).
 
 ## Places to Start
 
