@@ -122,7 +122,7 @@ $ sudo apt-get install ruby2.7 ruby2.7-dev zlib1g-dev libxml2-dev \
 Node.js installation:
 
 ```
-$ curl -sL https://deb.nodesource.com/setup_14.x | sudo -E bash -
+$ curl -sL https://deb.nodesource.com/setup_16.x | sudo -E bash -
 $ sudo apt-get install nodejs
 $ sudo npm install -g npm@latest
 ```
