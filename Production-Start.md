@@ -145,7 +145,7 @@ $ ruby -v
 You also need Postgres and the [xmlsec library](http://www.aleksey.com/xmlsec/) installed. The easiest way to get these is via [homebrew](http://brew.sh/). Once you have homebrew installed, just run:
 
 ```
-$ brew install postgresql@12 nodejs@14 xmlsec1
+$ brew install postgresql@12 nodejs@16 xmlsec1
 ```
 
 ## Ruby Gems
@@ -156,7 +156,7 @@ Most of Canvas' dependencies are Ruby Gems. Ruby Gems are a Ruby-specific packag
 
 Canvas uses Bundler as an additional layer on top of Ruby Gems to manage versioned dependencies. Bundler is great!
 
-    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.2.19
+    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.2.33
     sysadmin@appserver:/var/canvas$ bundle config set --local path vendor/bundle
     sysadmin@appserver:/var/canvas$ bundle install
 
@@ -164,26 +164,24 @@ Canvas uses Bundler as an additional layer on top of Ruby Gems to manage version
 
 If your on Mac OS X Mavericks, the thrift gem may fail to build due to a [bug concerning xcode](https://issues.apache.org/jira/browse/THRIFT-2219). This can be resolved by running the following:
 
-    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 1.13.6
+    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.2.33
     sysadmin@appserver:/var/canvas$ bundle config build.thrift --with-cppflags='-D_FORTIFY_SOURCE=0'
-    sysadmin@appserver:/var/canvas$ bundle _1.13.6_ install --path vendor/bundle
+    sysadmin@appserver:/var/canvas$ bundle _2.2.33_ install --path vendor/bundle
 
 ## Yarn Installation
 
 Canvas now prefers yarn instead of npm.
 (Note, as of 15Sep2018, the required yarn version is 1.19.1, specifically `sudo apt-get update && sudo apt-get install yarn=1.19.1-1`)
 
-    sysadmin@appserver:/var/canvas$ curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
-    sysadmin@appserver:/var/canvas$ echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
-    sysadmin@appserver:/var/canvas$ sudo apt-get update && sudo apt-get install yarn=1.19.1-1
+    sysadmin@appserver:/var/canvas$ sudo npm -g install yarn
 
-Also, make sure python is installed (needed for contextify package)
+# Install NodeJS dependencies
 
-    sysadmin@appserver:/var/canvas$ sudo apt-get install python
+Canvas requires a number of NodeJS dependencies to build and run. We will install these with `yarn`.
 
-Then install the node modules:
-
-    sysadmin@appserver:/var/canvas$ sudo yarn install
+```
+sysadmin@appserver:/var/canvas$ yarn install
+```
 
 # Canvas default configuration
 
@@ -237,6 +235,33 @@ You must insert randomized strings of at least 20 characters in this file:
 
      sysadmin@appserver:/var/canvas$ nano config/security.yml
 
+# Database population
+
+Once your database is configured, we need to actually fill the database with tables and initial data. You can do this by running our _rake_ migration and initialization tasks from your application's root:
+
+    sysadmin@appserver:/var/canvas$ yarn gulp rev
+    sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake db:initial_setup
+
+**Note (2022-Aug-04)**: A few issues exist in the initial setup script that can be worked around using the following commands:
+
+```
+sysadmin@appserver:/var/canvas$ mv db/migrate/20210823222355_change_immersive_reader_allowed_on_to_on.rb .
+sysadmin@appserver:/var/canvas$ mv db/migrate/20210812210129_add_singleton_column.rb db/migrate/20111111214311_add_singleton_column.rb
+sysadmin@appserver:/var/canvas$ yarn gulp rev
+sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake db:initial_setup
+sysadmin@appserver:/var/canvas$ mv 20210823222355_change_immersive_reader_allowed_on_to_on.rb db/migrate/.
+sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake db:migrate
+```
+
+Also note that this initial setup will interactively prompt you to create an administrator account, the name for the default account, and whether to submit usage data to Instructure. The prompts can be "pre-filled" by setting the following environment variables:
+
+| Environment Variable        | Value(s) supported                                         |
+| --------------------------- | ---------------------------------------------------------- |
+| CANVAS_LMS_ADMIN_EMAIL      | E-mail address used for default administrator login        |
+| CANVAS_LMS_ADMIN_PASSWORD   | Password for default administrator login                   |
+| CANVAS_LMS_ACCOUNT_NAME     | Account name seen by users, usually your organization name |
+| CANVAS_LMS_STATS_COLLECTION | opt_in, opt_out, or anonymized                             |
+
 # Generate Assets
 
 Canvas needs to build a number of assets before it will work correctly. First, create the directories that will store the generated files. See the Canvas ownership section below in case you want to plan to assign ownership to canvasuser and the user does not exist yet.
@@ -252,9 +277,8 @@ Canvas needs to build a number of assets before it will work correctly. First, c
 
 Then will need to run:
 
-    sysadmin@appserver:/var/canvas$ sudo yarn install
-    sysadmin@appserver:/var/canvas$ sudo RAILS_ENV=production bundle exec rake canvas:compile_assets
-    sysadmin@appserver:/var/canvas$ sudo chown -R canvasuser public/dist/brandable_css
+    sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake canvas:compile_assets
+    sysadmin@appserver:/var/canvas$ chown -R canvasuser public/dist/brandable_css
 
 **Subsequent Updates** (NOT NEEDED FOR INITIAL DEPLOY)
 
@@ -262,30 +286,6 @@ If you are updating code, and you run canvas:compile_assets in a place that does
 
     sysadmin@appserver:/var/canvas$ sudo RAILS_ENV=production bundle exec rake brand_configs:generate_and_upload_all
 
-# Database population
-
-Once your database is configured, and assets are installed, we need to actually fill the database with tables and initial data. You can do this by running our _rake_ migration and initialization tasks from your application's root:
-
-    sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake db:initial_setup
-
-Note (2022-Aug-04): A few issues exist in the initial setup script that can be worked around using the following commands:
-
-```
-sysadmin@appserver:/var/canvas$ mv db/migrate/20210823222355_change_immersive_reader_allowed_on_to_on.rb .
-sysadmin@appserver:/var/canvas$ mv db/migrate/20210812210129_add_singleton_column.rb db/migrate/20111111214311_add_singleton_column.rb
-sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake db:initial_setup
-sysadmin@appserver:/var/canvas$ mv 20210823222355_change_immersive_reader_allowed_on_to_on.rb db/migrate/.
-sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake db:migrate
-```
-
-Also note that this initial setup will interactively prompt you to create an administrator account, the name for the default account, and whether to submit usage data to Instructure. The prompts can be "pre-filled" by setting the following environment variables:
-
-| Environment Variable        | Value(s) supported                                         |
-| --------------------------- | ---------------------------------------------------------- |
-| CANVAS_LMS_ADMIN_EMAIL      | E-mail address used for default administrator login        |
-| CANVAS_LMS_ADMIN_PASSWORD   | Password for default administrator login                   |
-| CANVAS_LMS_ACCOUNT_NAME     | Account name seen by users, usually your organization name |
-| CANVAS_LMS_STATS_COLLECTION | opt_in, opt_out, or anonymized                             |
 
 # Canvas ownership
 
@@ -314,10 +314,22 @@ Passenger will choose the user to run the application based on the ownership set
 
 ## Installation
 
-You're now going to need to set up the webserver. We're going to use [Apache](http://httpd.apache.org/) and [Passenger](https://www.phusionpassenger.com/) to serve the Canvas content. Before proceeding, you'll need to [add the Phusion Passenger APT repository](https://www.phusionpassenger.com/library/install/apache/install/), which contains the `passenger` package. 
-After you've installed the repository, you'll need to install the apache and passenger packages. If you are on Debian/Ubuntu, you can do this quickly by typing:
+You're now going to need to set up the webserver. We're going to use [Apache](http://httpd.apache.org/) and [Passenger](https://www.phusionpassenger.com/) to serve the Canvas content. If you are on Debian/Ubuntu, you can do this quickly by following the instructions in [Phusion's Deployment Guide](https://www.phusionpassenger.com/docs/tutorials/deploy_to_production/installations/oss/ownserver/ruby/apache/):
 
-    sysadmin@appserver:/var/canvas$ sudo apt-get install passenger libapache2-mod-passenger apache2
+```
+sysadmin@appserver:/var/canvas$ sudo apt-get install apache2
+# Install our PGP key and add HTTPS support for APT
+sysadmin@appserver:/var/canvas$ sudo apt-get install -y dirmngr gnupg apt-transport-https ca-certificates 
+
+sysadmin@appserver:/var/canvas$ sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 561F9B9CAC40B2F7
+
+# Add our APT repository
+sysadmin@appserver:/var/canvas$ sudo sh -c 'echo deb https://oss-binaries.phusionpassenger.com/apt/passenger focal main > /etc/apt/sources.list.d/passenger.list'
+sysadmin@appserver:/var/canvas$ sudo apt-get update
+
+# Install Passenger + Apache module
+sysadmin@appserver:/var/canvas$ sudo apt-get install -y libapache2-mod-passenger
+```
 
 We'll be using mod_rewrite, so you'll want to enable that.
 
@@ -349,7 +361,9 @@ If you have trouble starting the application because of permissions problems, yo
 
 ## Configure SSL with Apache
 
-Next, we need to make sure your Apache configuration supports SSL. Debian/Ubuntu doesn't ship Apache with the SSL module enabled by default, so you will need to create the appropriate symlinks to enable it.
+If you are not serving HTTPS directly on your server (e.g. you are putting your server(s) behind a HTTPS-terminating load balancer), skip this section.
+
+If you will be serving HTTPS directly on your server (e.g. without a HTTPS-terminating load balancer in front of it), you need to make sure your Apache configuration supports SSL. Debian/Ubuntu doesn't ship Apache with the SSL module enabled by default, so you will need to create the appropriate symlinks to enable it.
 
     sysadmin@appserver:/var/canvas$ sudo a2enmod ssl
 
@@ -393,10 +407,12 @@ In the new file, or new spot, depending, you want to place the following snippet
   CustomLog /var/log/apache2/canvas_access.log combined
   SetEnv RAILS_ENV production
   <Directory /var/canvas/public>
-    Allow from all
-    Options -MultiViews
+    Options All
+    AllowOverride All
+    Require all granted
   </Directory>
 </VirtualHost>
+# If you are only serving HTTP behind a HTTPS-terminating load balancer, skip the next VirtualHost
 <VirtualHost *:443>
   ServerName canvas.example.com
   ServerAlias canvasfiles.example.com
@@ -412,20 +428,11 @@ In the new file, or new spot, depending, you want to place the following snippet
   SSLCertificateKeyFile /etc/ssl/private/ssl-cert-snakeoil.key
   SetEnv RAILS_ENV production
   <Directory /var/canvas/public>
-    Allow from all
-    Options -MultiViews
-  </Directory>
-</VirtualHost>
-```
-
-**Apache 2.4 users:** the allow/options configuration inside the `<Directory /var/canvas/public>` have changed in Apache 2.4. You'll likely want something like this:
-
-```
-  <Directory /var/canvas/public>
     Options All
     AllowOverride All
     Require all granted
   </Directory>
+</VirtualHost>
 ```
 
 And finally, if you created this as its own file inside _/etc/apache2/sites-available_, we'll need to make it an enabled site.
