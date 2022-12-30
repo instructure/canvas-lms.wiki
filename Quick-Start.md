@@ -60,7 +60,7 @@ Once the codespace has been created, you will need to install the dependencies t
 
 ```sh
 sudo apt-get update
-sudo apt-get -y install ruby ruby-dev postgresql-12 zlib1g-dev libxml2-dev libsqlite3-dev libpq-dev libxmlsec1-dev curl build-essential
+sudo apt-get -y install postgresql-12 zlib1g-dev libldap2-dev libidn11-dev libxml2-dev libsqlite3-dev libpq-dev libxmlsec1-dev curl build-essential
 ```
 
 Note: Codespaces may default to using Node 17+. You may need to run nvm install 16 and nvm use 16 for the compile_assets script to complete without errors. 
@@ -68,9 +68,11 @@ Note: Codespaces may default to using Node 17+. You may need to run nvm install 
 Once that has completed, then run the following commands (you can paste them directly into the integrated terminal if you want to):
 
 ```sh
-sudo gem install bundle
-sudo gem install bundler:2.2.33
-sudo gem install nokogumbo scrypt sanitize ruby-debug-ide
+rvm install "ruby-2.7.0"
+rvm use 2.7.0
+gem install bundle
+gem install bundler:2.2.33
+gem install nokogumbo scrypt sanitize ruby-debug-ide
 sudo chown -R codespace:codespace /workspaces/canvas-lms/
 sudo chown -R codespace:codespace /var/lib/gems/2.7.0/
 bundle _2.2.33_ install
