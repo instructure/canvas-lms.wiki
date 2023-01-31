@@ -512,11 +512,11 @@ The file may start with all caching methods commented out. Match your config fil
 
 ```yaml
 test:
-  cache_store: redis_store
+  cache_store: redis_cache_store
 development:
-  cache_store: redis_store
+  cache_store: redis_cache_store
 production:
-  cache_store: redis_store
+  cache_store: redis_cache_store
 ```
 
 Then specify your redis instance information in `redis.yml`, by coping and editing [redis.yml.example](https://github.com/instructure/canvas-lms/blob/prod/config/redis.yml.example):
