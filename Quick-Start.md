@@ -14,6 +14,11 @@ If you are running macOS or Ubuntu, you can clone the repository and run the [do
 ./script/docker_dev_setup.sh
 ```
 
+for some systems you may need to run the following first:
+export DOCKER_BUILDKIT=0
+export COMPOSE_DOCKER_CLI_BUILD=0
+.. but do not run this unless the setup script fails with a docker file permission issue.
+
 The [doc/docker directory](https://github.com/instructure/canvas-lms/blob/master/doc/docker/) has more detailed information about [using Docker for Canvas Development](https://github.com/instructure/canvas-lms/blob/master/doc/docker/developing_with_docker.md).
 
 ### Manual Setup
