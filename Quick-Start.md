@@ -65,7 +65,7 @@ Once the codespace has been created, you will need to install the dependencies t
 
 ```sh
 sudo apt-get update
-sudo apt-get -y install postgresql-12 zlib1g-dev libldap2-dev libidn11-dev libxml2-dev libsqlite3-dev libpq-dev libxmlsec1-dev curl build-essential
+sudo apt-get -y install postgresql-14 zlib1g-dev libldap2-dev libidn11-dev libxml2-dev libsqlite3-dev libpq-dev libxmlsec1-dev curl build-essential
 ```
 
 Note: Codespaces may default to using Node 17+. You may need to run nvm install 16 and nvm use 16 for the compile_assets script to complete without errors. 
@@ -88,9 +88,9 @@ sudo chown -R codespace:codespace /usr/local/rvm/rubies/ruby-2.7.0/lib/ruby/gems
 bundle _2.2.33_ update
 sudo chown -R codespace:codespace /var/run/postgresql/
 export PGHOST=localhost
-/usr/lib/postgresql/12/bin/initdb ~/postgresql-data/ -E utf8
-/usr/lib/postgresql/12/bin/pg_ctl -D ~/postgresql-data/ -l ~/postgresql-data/server.log start
-/usr/lib/postgresql/12/bin/createdb canvas_development
+/usr/lib/postgresql/14/bin/initdb ~/postgresql-data/ -E utf8
+/usr/lib/postgresql/14/bin/pg_ctl -D ~/postgresql-data/ -l ~/postgresql-data/server.log start
+/usr/lib/postgresql/14/bin/createdb canvas_development
 bundle exec rails canvas:compile_assets
 bundle exec rails db:initial_setup
 ```
@@ -118,7 +118,7 @@ Codespaces automatically expire in 30 minutes, and they will sometimes shutdown,
 
 ```sh
 export PGHOST=localhost
-/usr/lib/postgresql/12/bin/pg_ctl stop -D ~/postgresql-data/
+/usr/lib/postgresql/14/bin/pg_ctl stop -D ~/postgresql-data/
 ```
 
 Then, press on the Settings icon in the bottom-left > Command Palette and then type in "Codespaces: Suspend Current Codespace". This will end your session and allow you to exit peacefully.
@@ -129,7 +129,7 @@ To start it again, you need to use the following commands:
 
 ```sh
 export PGHOST=localhost
-/usr/lib/postgresql/12/bin/pg_ctl start -D ~/postgresql-data/
+/usr/lib/postgresql/14/bin/pg_ctl start -D ~/postgresql-data/
 bundle exec rails server
 ```
 
@@ -152,7 +152,7 @@ $ sudo apt-get install software-properties-common
 $ sudo add-apt-repository ppa:brightbox/ruby-ng
 $ sudo apt-get update
 $ sudo apt-get install ruby2.7 ruby2.7-dev zlib1g-dev libxml2-dev \
-                       libsqlite3-dev postgresql-12.4 libpq-dev \
+                       libsqlite3-dev postgresql-14.7 libpq-dev \
                        libxmlsec1-dev curl build-essential
 ```
 
@@ -167,7 +167,7 @@ $ sudo apt install ruby ruby-dev postgresql zlib1g-dev libxml2-dev libsqlite3-de
 [Node.js installation](https://github.com/instructure/canvas-lms/blob/prod/package.json#L6):
 
 ```
-$ curl -sL https://deb.nodesource.com/setup_14.x | sudo -E bash -
+$ curl -sL https://deb.nodesource.com/setup_16.x | sudo -E bash -
 $ sudo apt-get install -y nodejs 
 $ sudo npm install -g npm@latest
 ```
@@ -198,7 +198,7 @@ $ ruby -v
 You also need Postgres and the [xmlsec library](http://www.aleksey.com/xmlsec/) installed. The easiest way to get these is via [homebrew](http://brew.sh/). Once you have homebrew installed, just run:
 
 ```
-$ brew install postgresql@12 node@14 xmlsec1
+$ brew install postgresql@14 node@16 xmlsec1
 $ npm install -g npm@latest
 ```
 
