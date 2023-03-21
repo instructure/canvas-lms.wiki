@@ -68,7 +68,7 @@ sudo apt-get update
 sudo apt-get -y install postgresql-14 zlib1g-dev libldap2-dev libidn11-dev libxml2-dev libsqlite3-dev libpq-dev libxmlsec1-dev curl build-essential
 ```
 
-Note: Codespaces may default to using Node 17+. You may need to run nvm install 16 and nvm use 16 for the compile_assets script to complete without errors. 
+Note: Codespaces may default to using Node 17+. You can run `nvm install` to use the required version of node and npm for the compile_assets script to complete without errors.
 
 Once that has completed, then run the following commands (you can paste them directly into the integrated terminal if you want to):
 
