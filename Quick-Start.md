@@ -372,7 +372,7 @@ Make sure you can run a spec file (the full suite takes too long to run locally)
 ```
 bundle exec rspec spec/models/assignment_spec.rb
 ```
-If you get an error about peer authentication failed for user "canvas", go to [this gist.](If you get an error about peer authentication failed for user "canvas", go to https://gist.github.com/AtulKsol/4470d377b448e56468baef85af7fd614)
+If you get an error about peer authentication failed for user "canvas", go to [this gist](https://gist.github.com/AtulKsol/4470d377b448e56468baef85af7fd614).
 
 ## Performance Tweaks
 
