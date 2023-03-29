@@ -261,6 +261,8 @@ Install separately the `thrift` gem using the following command and restart `bun
 gem install thrift -v '0.9.3.0' -- --with-cppflags="-Wno-compound-token-split-by-macro"
 ```
 
+then if `bundle install` fails looking for the `idn` library, `brew install libidn`
+
 #### **eventmachine gem**
 
 * If you hit an error with the eventmachine gem, you might have to set the following bundler flag and then run bundle install again:
