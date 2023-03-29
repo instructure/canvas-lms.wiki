@@ -383,7 +383,7 @@ Installing redis will significantly improve your Canvas performance. For detaile
 ```
 brew install redis
 redis-server /usr/local/etc/redis.conf
-echo -e "development:\n  cache_store: redis_store" > config/cache_store.yml
+echo -e "development:\n  cache_store: redis_cache_store" > config/cache_store.yml
 echo -e "development:\n  servers:\n  - redis://localhost" > config/redis.yml
 ```
 
