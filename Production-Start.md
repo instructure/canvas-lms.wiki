@@ -6,7 +6,7 @@ If you need help installing Canvas or troubleshooting your installation, your be
 
 We assume you are minimally familiar with website configuration and administration - specifically, [Apache](http://httpd.apache.org/) and/or generic [Ruby on Rails](http://rubyonrails.org/) setups. It also doesn't hurt to have a small working knowledge of [Git](http://git-scm.com/), [Postgres](http://www.postgresql.org/), and [Passenger](http://www.modrails.com/). We'll point out in this tutorial places where you may need to go learn about these components.
 
-Secondly, this tutorial is targeting POSIX-based systems (like Mac OS X and Linux). This tutorial was written and tested using Ubuntu 14.04 and 16.04 LTS. If you have a different system, consider setting up a server or virtual machine running the latest [Ubuntu LTS](http://www.ubuntu.com/). We'll assume you've either done so or are familiar with these working parts enough to do translations yourself.
+Secondly, this tutorial is targeting POSIX-based systems (like Mac OS X and Linux). This tutorial was written and tested using Ubuntu 20.04 LTS. If you have a different system, consider setting up a server or virtual machine running the latest [Ubuntu LTS](http://www.ubuntu.com/). We'll assume you've either done so or are familiar with these working parts enough to do translations yourself.
 
 Finally, Canvas likes RAM. While it will run on smaller configurations, we recommend a server with at least 8GB RAM, especially if everything is being run on one server.
 
@@ -97,7 +97,7 @@ As an example:
 
 # Dependency Installation
 
-Canvas now requires Ruby 2.7, as of the 2021-11-10 release. Ruby 3.0+ support is untested.
+Canvas now recommends Ruby 3.1, as of the 2021-11-10 release. Ruby 3.1+ support is untested.
 
 ## External dependencies
 
@@ -107,14 +107,14 @@ We now need to install the Ruby libraries and packages that Canvas needs. On Deb
 
 ```
 $ sudo apt-get install software-properties-common
-$ sudo add-apt-repository ppa:brightbox/ruby-ng
+$ sudo add-apt-repository ppa:instructure/ruby
 $ sudo apt-get update
 ```
 
-Now, We install Ruby 2.7 via the following command:
+Now, We install Ruby 3.1 via the following command:
 
 ```
-$ sudo apt-get install ruby2.7 ruby2.7-dev zlib1g-dev libxml2-dev \
+$ sudo apt-get install ruby3.1 ruby3.1-dev zlib1g-dev libxml2-dev \
                        libsqlite3-dev postgresql libpq-dev \
                        libxmlsec1-dev libidn11-dev curl make g++
 ```
@@ -156,7 +156,7 @@ Most of Canvas' dependencies are Ruby Gems. Ruby Gems are a Ruby-specific packag
 
 Canvas uses Bundler as an additional layer on top of Ruby Gems to manage versioned dependencies. Bundler is great!
 
-    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.2.33
+    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.3.26
     sysadmin@appserver:/var/canvas$ bundle config set --local path vendor/bundle
     sysadmin@appserver:/var/canvas$ bundle install
 
@@ -164,9 +164,9 @@ Canvas uses Bundler as an additional layer on top of Ruby Gems to manage version
 
 If your on Mac OS X Mavericks, the thrift gem may fail to build due to a [bug concerning xcode](https://issues.apache.org/jira/browse/THRIFT-2219). This can be resolved by running the following:
 
-    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.2.33
+    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.3.26
     sysadmin@appserver:/var/canvas$ bundle config build.thrift --with-cppflags='-D_FORTIFY_SOURCE=0'
-    sysadmin@appserver:/var/canvas$ bundle _2.2.33_ install --path vendor/bundle
+    sysadmin@appserver:/var/canvas$ bundle _2.3.26_ install --path vendor/bundle
 
 ## Yarn Installation
 
