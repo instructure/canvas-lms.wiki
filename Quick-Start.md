@@ -23,7 +23,8 @@ The [doc/docker directory](https://github.com/instructure/canvas-lms/blob/master
 
 ### Manual Setup
 
-This tutorial is targeting POSIX-based systems like macOS and Linux. This tutorial was written and tested using Ubuntu's latest LTS 18.04.1, macOS 10.14 Mojave, and Debian 9.5 Stretch. If you have a different system, consider setting up a server or virtual machine running the Ubuntu 18.04 LTS (Ubuntu 20.04 has a newer version of Ruby that isn't supported yet) . We'll assume you've either done so or are familiar with these working parts enough to do translations yourself.
+This tutorial is targeting POSIX-based systems like macOS and Linux. This tutorial was written and tested using Ubuntu LTS 20.04 Focal and macOS 13 Ventura. If you have a different system, consider setting up a server or virtual machine running the Ubuntu 
+20.04 LTS. We'll assume you've either done so or are familiar with these working parts enough to do translations yourself.
 
 #### Getting the code
 
@@ -73,19 +74,19 @@ Note: Codespaces may default to using Node 17+. You can run `nvm install` to use
 Once that has completed, then run the following commands (you can paste them directly into the integrated terminal if you want to):
 
 ```sh
-rvm install "ruby-2.7.0"
-rvm use 2.7.0
+rvm install "ruby-3.1.0"
+rvm use 3.1.0
 gem install bundle
-gem install bundler:2.2.33
+gem install bundler:2.3.26
 gem install nokogumbo scrypt sanitize ruby-debug-ide
 sudo chown -R codespace:codespace /workspaces/canvas-lms/
-sudo chown -R codespace:codespace /usr/local/rvm/rubies/ruby-2.7.0/lib/ruby/gems/2.7.0
-bundle _2.2.33_ install
+sudo chown -R codespace:codespace /usr/local/rvm/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0
+bundle _2.3.26_ install
 yarn install --pure-lockfile
 for config in amazon_s3 delayed_jobs domain file_store outgoing_mail security external_migration dynamic_settings database; \
           do cp -v config/$config.yml.example config/$config.yml; done
-sudo chown -R codespace:codespace /usr/local/rvm/rubies/ruby-2.7.0/lib/ruby/gems/2.7.0
-bundle _2.2.33_ update
+sudo chown -R codespace:codespace /usr/local/rvm/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0
+bundle _2.3.26_ update
 sudo chown -R codespace:codespace /var/run/postgresql/
 export PGHOST=localhost
 /usr/lib/postgresql/14/bin/initdb ~/postgresql-data/ -E utf8
@@ -137,7 +138,7 @@ This should allow you to open your Canvas instance in your browser, provided you
 
 ## Dependency Installation
 
-Canvas requires Ruby 2.7 or greater. Ruby 3.0+ is not supported.
+Canvas currently requires Ruby 3.1. Ruby 3.2+ is not supported.
 
 ### External Dependencies
 
@@ -145,24 +146,18 @@ Canvas requires Ruby 2.7 or greater. Ruby 3.0+ is not supported.
 
 We now need to install the Ruby libraries and packages that Canvas needs. On Debian/Ubuntu, there are a few packages you're going to need to install. Depending on the currently-required version of Ruby and whether it is available from your version of Debian/Ubuntu, additional steps may be required to install Ruby (such as using a Ruby environment manager like `rbenv`).
 
-If you're on an older version of Ubuntu, you can use a PPA to install ruby:
+You can use our PPA to install ruby:
 
 ```
 $ sudo apt-get install software-properties-common
-$ sudo add-apt-repository ppa:brightbox/ruby-ng
+$ sudo add-apt-repository ppa:instructure/ruby
+$ sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+$ wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
 $ sudo apt-get update
-$ sudo apt-get install ruby2.7 ruby2.7-dev zlib1g-dev libxml2-dev \
-                       libsqlite3-dev postgresql-14.7 libpq-dev \
+$ sudo apt-get install ruby3.1 ruby3.1-dev zlib1g-dev libxml2-dev \
+                       libsqlite3-dev postgresql-14 libpq-dev \
                        libxmlsec1-dev curl build-essential
 ```
-
-On Ubuntu 20.04LTS (Debian 11 should be similar) you can simply do:
-```
-$ sudo apt-get update
-$ sudo apt install ruby ruby-dev postgresql zlib1g-dev libxml2-dev libsqlite3-dev libpq-dev libxmlsec1-dev curl build-essential
-```
-
-> Note: In Ubuntu, in case you encounter any error such as E: Package 'postgresql-12.4' has no installation candidate, it may be because postgresql-12.4 is not available in that Ubuntu version. See https://www.postgresql.org/download/linux/ubuntu/
 
 [Node.js installation](https://github.com/instructure/canvas-lms/blob/prod/package.json#L6):
 
@@ -177,7 +172,7 @@ $ sudo npm install -g npm@latest
 ```
 $ curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
 $ echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
-$ sudo apt-get update && sudo apt-get install yarn=1.19.1
+$ sudo apt-get update && sudo apt-get install yarn=1.19.1-1
 ```
 
 After installing Postgres, you will need to set your system username as a postgres superuser. You can do so by running the following commands:
