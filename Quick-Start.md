@@ -184,7 +184,7 @@ sudo -u postgres psql -c "alter user $USER with superuser" postgres
 
 ### macOS
 
-For macOS, you'll need to install the [Command Line Tools for Xcode](http://developer.apple.com/downloads), and make sure you have Ruby 2.7. You can find out what version of Ruby your Mac came with by running:
+For macOS, you'll need to install the [Command Line Tools for Xcode](http://developer.apple.com/downloads), and make sure you have Ruby 3.1. You can find out what version of Ruby your Mac came with by running:
 
 ```
 $ ruby -v
