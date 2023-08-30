@@ -158,7 +158,7 @@ $ sudo apt-get update
 ```bash
 $ sudo apt-get install ruby2.7 ruby2.7-dev zlib1g-dev libxml2-dev \
 	libsqlite3-dev postgresql libpq-dev \
-	libxmlsec1-dev curl make g++
+	libxmlsec1-dev libyaml-dev curl make g++
 ```
 
 安装 Node.js
