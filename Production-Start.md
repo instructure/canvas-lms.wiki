@@ -116,7 +116,7 @@ Now, We install Ruby 3.1 via the following command:
 ```
 $ sudo apt-get install ruby3.1 ruby3.1-dev zlib1g-dev libxml2-dev \
                        libsqlite3-dev postgresql libpq-dev \
-                       libxmlsec1-dev libidn11-dev curl make g++
+                       libxmlsec1-dev libyaml-dev libidn11-dev curl make g++
 ```
 
 Node.js installation:
