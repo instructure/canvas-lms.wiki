@@ -66,7 +66,7 @@ Once the codespace has been created, you will need to install the dependencies t
 
 ```sh
 sudo apt-get update
-sudo apt-get -y install postgresql-14 zlib1g-dev libldap2-dev libidn11-dev libxml2-dev libsqlite3-dev libpq-dev libxmlsec1-dev curl build-essential
+sudo apt-get -y install postgresql-14 zlib1g-dev libldap2-dev libidn11-dev libxml2-dev libsqlite3-dev libpq-dev libyaml-dev libxmlsec1-dev curl build-essential
 ```
 
 Note: Codespaces may default to using Node 17+. You can run `nvm install` to use the required version of node and npm for the compile_assets script to complete without errors.
@@ -156,7 +156,7 @@ $ wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo ap
 $ sudo apt-get update
 $ sudo apt-get install ruby3.1 ruby3.1-dev zlib1g-dev libxml2-dev \
                        libsqlite3-dev postgresql-14 libpq-dev \
-                       libxmlsec1-dev curl build-essential
+                       libxmlsec1-dev libyaml-dev curl build-essential
 ```
 
 [Node.js installation](https://github.com/instructure/canvas-lms/blob/prod/package.json#L6):
