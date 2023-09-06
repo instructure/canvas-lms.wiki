@@ -93,3 +93,17 @@ ActiveRecord::InvalidForeignKey:
 ```
 
 Delete the `test` `cache_store` keys from `config/cache_store.yml`. It is no longer needed.
+
+
+### What to do if I don't have credentials to log into Canvas after installing using docker script
+
+Normally, when installing using the 'docker_dev_setup.sh' script, the script should ask you to register an admin account once the installation is finished. However, this is not always the case, which can cause you to not be able to log in. To solve this issue, follow the steps below:
+
+We have to log in to the docker container using the command =>
+```
+docker exec -u 0 -it <CONTAINER ID> /bin/bash
+```
+Once inside the docker container, run the following command to set up an admin account
+```
+rails db:initial_setup
+```
