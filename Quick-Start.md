@@ -76,17 +76,16 @@ Once that has completed, then run the following commands (you can paste them dir
 ```sh
 rvm install "ruby-3.1.0"
 rvm use 3.1.0
-gem install bundle
-gem install bundler:2.3.26
+gem install bundler:2.4.19
 gem install nokogumbo scrypt sanitize ruby-debug-ide
 sudo chown -R codespace:codespace /workspaces/canvas-lms/
 sudo chown -R codespace:codespace /usr/local/rvm/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0
-bundle _2.3.26_ install
+bundle _2.4.19_ install
 yarn install --pure-lockfile
 for config in amazon_s3 delayed_jobs domain file_store outgoing_mail security external_migration dynamic_settings database; \
           do cp -v config/$config.yml.example config/$config.yml; done
 sudo chown -R codespace:codespace /usr/local/rvm/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0
-bundle _2.3.26_ update
+bundle _2.4.19_ update
 sudo chown -R codespace:codespace /var/run/postgresql/
 export PGHOST=localhost
 /usr/lib/postgresql/14/bin/initdb ~/postgresql-data/ -E utf8
