@@ -156,7 +156,7 @@ Most of Canvas' dependencies are Ruby Gems. Ruby Gems are a Ruby-specific packag
 
 Canvas uses Bundler as an additional layer on top of Ruby Gems to manage versioned dependencies. Bundler is great!
 
-    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.3.26
+    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.4.19
     sysadmin@appserver:/var/canvas$ bundle config set --local path vendor/bundle
     sysadmin@appserver:/var/canvas$ bundle install
 
@@ -164,9 +164,9 @@ Canvas uses Bundler as an additional layer on top of Ruby Gems to manage version
 
 If your on Mac OS X Mavericks, the thrift gem may fail to build due to a [bug concerning xcode](https://issues.apache.org/jira/browse/THRIFT-2219). This can be resolved by running the following:
 
-    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.3.26
+    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.4.19
     sysadmin@appserver:/var/canvas$ bundle config build.thrift --with-cppflags='-D_FORTIFY_SOURCE=0'
-    sysadmin@appserver:/var/canvas$ bundle _2.3.26_ install --path vendor/bundle
+    sysadmin@appserver:/var/canvas$ bundle _2.4.19_ install --path vendor/bundle
 
 ## Yarn Installation
 
