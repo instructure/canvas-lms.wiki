@@ -145,7 +145,7 @@ $ ruby -v
 You also need Postgres and the [xmlsec library](http://www.aleksey.com/xmlsec/) installed. The easiest way to get these is via [homebrew](http://brew.sh/). Once you have homebrew installed, just run:
 
 ```
-$ brew install postgresql@12 nodejs@16 xmlsec1
+$ brew install postgresql@12 nodejs@16 xmlsec1 libyaml
 ```
 
 ## Ruby Gems
