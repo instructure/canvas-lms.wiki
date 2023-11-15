@@ -10,7 +10,7 @@ If you need help installing Canvas or troubleshooting your installation, your be
 
 If you are running macOS or Ubuntu, you can clone the repository and run the [docker_dev_setup.sh](https://github.com/instructure/canvas-lms/blob/master/script/docker_dev_setup.sh) script to automatically setup a development environment with [Docker](https://www.docker.com/). It is recommended that you have at least 150GB of available hard drive space, 8GB of RAM, and a quad-core CPU to use this script.
 
-```
+```bash
 ./script/docker_dev_setup.sh
 ```
 
@@ -34,17 +34,17 @@ There are two primary ways to get a copy of Canvas: git or zip/tar download.
 
 If you don't already have [Git](http://git-scm.com/), you can install it on Debian/Ubuntu by running
 
-```
-$ sudo apt-get install git
+```bash
+sudo apt-get install git
 ```
 
 Once you have a copy of Git installed on your system, getting the latest source for Canvas is as simple as checking out code from the repo, like so:
 
 ```bash
-$ mkdir ~/exempt; cd ~/exempt # because the virus scanner is configured to ignore this dir and it makes everything faster
-$ git clone https://github.com/instructure/canvas-lms.git canvas
-$ cd canvas
-$ git checkout prod
+mkdir ~/exempt; cd ~/exempt # because the virus scanner is configured to ignore this dir and it makes everything faster
+git clone https://github.com/instructure/canvas-lms.git canvas
+cd canvas
+git checkout prod
 ```
 
 #### Using a Tarball or a Zip Download
@@ -64,7 +64,7 @@ If you're in the [GitHub Codespaces beta](https://github.com/features/codespaces
 
 Once the codespace has been created, you will need to install the dependencies to start installing Canvas. This can be done by running the following commands:
 
-```sh
+```bash
 sudo apt-get update
 sudo apt-get -y install postgresql-14 zlib1g-dev libldap2-dev libidn11-dev libxml2-dev libsqlite3-dev libpq-dev libyaml-dev libxmlsec1-dev curl build-essential
 ```
@@ -73,7 +73,7 @@ Note: Codespaces may default to using Node 17+. You can run `nvm install` to use
 
 Once that has completed, then run the following commands (you can paste them directly into the integrated terminal if you want to):
 
-```sh
+```bash
 rvm install "ruby-3.1.0"
 rvm use 3.1.0
 gem install bundler:2.4.19
@@ -116,7 +116,7 @@ Then, save your changes to the file and run `bundle exec rails server` to start 
 
 Codespaces automatically expire in 30 minutes, and they will sometimes shutdown, which can cause database corruption if the database is still running when it gets shutdown. Use the following commands to shutdown the database when you are ready to end it:
 
-```sh
+```bash
 export PGHOST=localhost
 /usr/lib/postgresql/14/bin/pg_ctl stop -D ~/postgresql-data/
 ```
@@ -127,7 +127,7 @@ Then, press on the Settings icon in the bottom-left > Command Palette and then t
 
 To start it again, you need to use the following commands:
 
-```sh
+```bash
 export PGHOST=localhost
 /usr/lib/postgresql/14/bin/pg_ctl start -D ~/postgresql-data/
 bundle exec rails server
@@ -147,20 +147,20 @@ We now need to install the Ruby libraries and packages that Canvas needs. On Deb
 
 You can use our PPA to install ruby:
 
-```
-$ sudo apt-get install software-properties-common
-$ sudo add-apt-repository ppa:instructure/ruby
-$ sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
-$ wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
-$ sudo apt-get update
-$ sudo apt-get install ruby3.1 ruby3.1-dev zlib1g-dev libxml2-dev \
-                       libsqlite3-dev postgresql-14 libpq-dev \
-                       libxmlsec1-dev libyaml-dev curl build-essential
+```bash
+sudo apt-get install software-properties-common
+sudo add-apt-repository ppa:instructure/ruby
+sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+sudo apt-get update
+sudo apt-get install ruby3.1 ruby3.1-dev zlib1g-dev libxml2-dev \
+                     libsqlite3-dev postgresql-14 libpq-dev \
+                     libxmlsec1-dev libyaml-dev curl build-essential
 ```
 
 [Node.js installation](https://github.com/instructure/canvas-lms/blob/prod/package.json#L6):
 
-```
+```bash
 sudo apt-get update
 sudo apt-get install -y ca-certificates curl gnupg
 sudo mkdir -p /etc/apt/keyrings
@@ -173,15 +173,15 @@ sudo apt-get install nodejs -y
 
 [Yarn installation](https://github.com/instructure/canvas-lms/blob/prod/package.json#L7):
 
-```
-$ curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
-$ echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
-$ sudo apt-get update && sudo apt-get install yarn=1.19.1-1
+```bash
+curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+sudo apt-get update && sudo apt-get install yarn=1.19.1-1
 ```
 
 After installing Postgres, you will need to set your system username as a postgres superuser. You can do so by running the following commands:
 
-```
+```bash
 sudo -u postgres createuser $USER
 sudo -u postgres psql -c "alter user $USER with superuser" postgres
 ```
@@ -190,15 +190,15 @@ sudo -u postgres psql -c "alter user $USER with superuser" postgres
 
 For macOS, you'll need to install the [Command Line Tools for Xcode](http://developer.apple.com/downloads), and make sure you have Ruby 3.1. You can find out what version of Ruby your Mac came with by running:
 
-```
-$ ruby -v
+```bash
+ruby -v
 ```
 
 You also need Postgres and the [xmlsec library](http://www.aleksey.com/xmlsec/) installed. The easiest way to get these is via [homebrew](http://brew.sh/). Once you have homebrew installed, just run:
 
-```
-$ brew install postgresql@14 node@16 xmlsec1 libyaml
-$ npm install -g npm@latest
+```bash
+brew install postgresql@14 node@16 xmlsec1 libyaml
+npm install -g npm@latest
 ```
 
 ### Ruby Gems
@@ -211,20 +211,20 @@ Canvas uses Bundler as an additional layer on top of Ruby Gems to manage version
 
 You can install Bundler using Ruby Gems:
 
-```
-$ sudo gem install bundler
+```bash
+sudo gem install bundler
 ```
 
 ## Canvas Dependencies
 
 Once you have installed Bundler, **please navigate to the Canvas application root**, where you can install all of the Canvas dependencies using Bundler.
 
-```
-~$ cd canvas
-~/canvas$ bundle install
-~/canvas$ yarn install --pure-lockfile
+```bash
+cd canvas
+bundle install
+yarn install --pure-lockfile
 # Sometimes you have to run this command twice if there is an error
-~/canvas$ yarn install --pure-lockfile
+yarn install --pure-lockfile
 ```
 
 ### Known issues:
@@ -232,31 +232,31 @@ Once you have installed Bundler, **please navigate to the Canvas application roo
 
 * If you're on macOS Mavericks or macOS Yosemite and hit an error with the thrift gem, you might have to set the following bundler flag and then run bundle install again (see https://issues.apache.org/jira/browse/THRIFT-2219):
 
-```
-~/canvas$ bundle config build.thrift --with-cppflags='-D_FORTIFY_SOURCE=0'
+```bash
+bundle config build.thrift --with-cppflags='-D_FORTIFY_SOURCE=0'
 ```
 
 * If you are on El Capitan and encounter an error with the thrift gem that has something like the following in the text.
 
-```
+```bash
 compact_protocol.c:431:41: error: shifting a negative signed value is undefined [-Werror,-Wshift-negative-value]
 ```
 
 Use the following command to install the gem and then continue with another bundle install.
 
-```
+```bash
 gem install thrift -v 0.8.0 -- --with-cppflags=\"-D_FORTIFY_SOURCE=0 -Wno-shift-negative-value\"
 ```
 
 The problem is the clang got updated in El Capitan and some of the flags cause problems now on install for the old version of thrift.
 
 * If you get the following error during `bundle install`:
-```
+```bash
 An error occurred while installing thrift (0.9.3.0), and Bundler cannot continue.
 Make sure that `gem install thrift -v '0.9.3.0' --source 'https://rubygems.org/'` succeeds before bundling.
 ```
 Install separately the `thrift` gem using the following command and restart `bundle install`:
-```
+```bash
 gem install thrift -v '0.9.3.0' -- --with-cppflags="-Wno-compound-token-split-by-macro"
 ```
 
@@ -266,8 +266,8 @@ then if `bundle install` fails looking for the `idn` library, `brew install libi
 
 * If you hit an error with the eventmachine gem, you might have to set the following bundler flag and then run bundle install again:
 
-```
-~/canvas$ bundle config build.eventmachine --with-cppflags=-I/usr/local/opt/openssl/include
+```bash
+bundle config build.eventmachine --with-cppflags=-I/usr/local/opt/openssl/include
 ```
 
 ## Data setup
@@ -276,8 +276,8 @@ then if `bundle install` fails looking for the `idn` library, `brew install libi
 
 Before we set up all the tables in your database, our Rails code depends on a small few configuration files, which ship with good example settings, so, we'll want to set those up quickly. We'll be examining them more shortly. From the root of your Canvas tree, you can pull in the default configuration values like so:
 
-```
-~/canvas$ for config in amazon_s3 delayed_jobs domain file_store outgoing_mail security external_migration; \
+```bash
+for config in amazon_s3 delayed_jobs domain file_store outgoing_mail security external_migration; \
           do cp -v config/$config.yml.example config/$config.yml; done
 ```
 
@@ -285,16 +285,16 @@ Before we set up all the tables in your database, our Rails code depends on a sm
 
 This config file is useful if you don't want to run a consul cluster with canvas. Just provide the config data you would like for the DynamicSettings class to find, and it will use it whenever a call for consul data is issued. Data should be shaped like the example below, one key for the related set of data, and a hash of key/value pairs (no nesting)
 
-```
-~/canvas$ cp config/dynamic_settings.yml.example config/dynamic_settings.yml
+```bash
+cp config/dynamic_settings.yml.example config/dynamic_settings.yml
 ```
 
 ### File Generation
 
 Canvas needs to build a number of assets before it will work correctly. You will need to run:
 
-```
-~/canvas$ bundle exec rails canvas:compile_assets
+```bash
+bundle exec rails canvas:compile_assets
 ```
 
 Note that we've seen trouble with npm trying to hold too many files open at once. If you see an error with `libuv` while running npm, try increasing your `ulimit`. To do this in macOS add `ulimit -n 4096` to your `~/.bash_profile` or `~/.zsh_profile`.
@@ -303,15 +303,15 @@ Note that we've seen trouble with npm trying to hold too many files open at once
 
 Now we need to set up your database configuration. We have provided a sample file for quickstarts, so you just need to copy it in. You'll also want to create two databases. Depending on your OS (i.e. on Linux), you may need to use a postgres user to create the database, and configure database.yml to use a specific username to connect. See the [[Production Start]] tutorial for details on doing that. On macOS your local user will have permissions to create databases already, so no special configuration is necessary.
 
-```
-~/canvas$ cp config/database.yml.example config/database.yml
-~/canvas$ createdb canvas_development
+```bash
+cp config/database.yml.example config/database.yml
+createdb canvas_development
 ```
 
 Note: When installing postgres with brew, you may have trouble connecting to the database and you may get an error like:
 
-```
-~/canvas$ createdb canvas_development
+```bash
+createdb canvas_development
 createdb: could not connect to database postgres: could not connect to server: No such file or directory
     Is the server running locally and accepting
     connections on Unix domain socket "/var/pgsql_socket/.s.PGSQL.5432"?
@@ -319,14 +319,14 @@ createdb: could not connect to database postgres: could not connect to server: N
 
 If you get a connection error when creating your databases, run the following and add it to your .bash_profile:
 
-```
+```bash
 export PGHOST=localhost
 ```
 
 If, after that, you get another error like:
 
-```
-~/canvas$ createdb canvas_development
+```bash
+createdb canvas_development
 createdb: could not connect to database template1: could not connect to server: Connection refused
     Is the server running on host "localhost" (::1) and accepting
     TCP/IP connections on port 5432?
@@ -340,24 +340,24 @@ could not connect to server: Connection refused
 
 then postgres may not be running. To start it:
 
-```
-$ initdb /usr/local/var/postgres -E utf8
-$ pg_ctl -D /usr/local/var/postgres -l /usr/local/var/postgres/server.log start
+```bash
+initdb /usr/local/var/postgres -E utf8
+pg_ctl -D /usr/local/var/postgres -l /usr/local/var/postgres/server.log start
 ```
 
 ### Database population
 
 Once your database is configured, we need to actually fill the database with tables and initial data. You can do this by running our migration and initialization tasks from your application's root:
 
-```
-~/canvas$ bundle exec rails db:initial_setup
+```bash
+bundle exec rails db:initial_setup
 ```
 
 ### Test database configuration
 
 If you want to test your installation, you'll also need to create a test database:
 
-```
+```bash
 psql -c 'CREATE USER canvas' -d postgres
 psql -c 'ALTER USER canvas CREATEDB CREATEROLE' -d postgres
 createdb -U canvas canvas_test
@@ -370,7 +370,7 @@ psql -c 'GRANT canvas_readonly_user TO canvas' -d postgres
 
 Make sure you can run a spec file (the full suite takes too long to run locally):
 
-```
+```bash
 bundle exec rspec spec/models/assignment_spec.rb
 ```
 If you get an error about peer authentication failed for user "canvas", go to [this gist](https://gist.github.com/AtulKsol/4470d377b448e56468baef85af7fd614).
@@ -379,7 +379,7 @@ If you get an error about peer authentication failed for user "canvas", go to [t
 
 Installing redis will significantly improve your Canvas performance. For detailed instructions, see [[Production Start#redis]]. On macOS, use the following:
 
-```
+```bash
 brew install redis
 redis-server /usr/local/etc/redis.conf
 echo -e "development:\n  cache_store: redis_cache_store" > config/cache_store.yml
@@ -388,7 +388,7 @@ echo -e "development:\n  servers:\n  - redis://localhost" > config/redis.yml
 
 On Ubuntu, use the following:
 
-```
+```bash
 sudo apt-get update
 sudo apt-get install redis-server
 redis-server
@@ -398,8 +398,8 @@ echo -e "development:\n  servers:\n  - redis://localhost" > config/redis.yml
 
 If you're just looking to try out Canvas, there's some minor configuration tweaks you can make to give yourself a real performance boost. All you need to do is add three lines to a file in your configuration directory. (If you plan on doing Canvas development, you may want to skip this step or only enable class caching, as these settings will require you to restart your server each time you change Ruby or ERB files.)
 
-```
-~/canvas$ echo -n 'config.cache_classes = true
+```bash
+echo -n 'config.cache_classes = true
 config.action_controller.perform_caching = true
 config.action_view.cache_template_loading = true
 ' > config/environments/development-local.rb
@@ -415,14 +415,14 @@ Canvas will often attempt to send email. With the Quick Start instructions, emai
 
 Now you just need to start the Canvas server! You will need to run the _rails server_ daemon:
 
-```
-~/canvas$ bundle exec rails server
+```bash
+bundle exec rails server
 ```
 
 Open up a browser on the same computer as the one running the server and navigate to [[http://localhost:3000/]] and log in with the user credentials you set up during database configuration. If you don't have a browser running on the same computer:
 
-```
-~/canvas$ bundle exec rails server --binding=IPAddress
+```bash
+bundle exec rails server --binding=IPAddress
 ```
 
 Then you can connect using the external hostname or IP address of the computer, be going to http://&lt;hostname&gt;:3000/.
@@ -435,8 +435,8 @@ Your username and password will be whatever you set it up to be during the `rail
 
 Canvas relies heavily on background job processors to perform tasks that take too long to do in-line during a web request. The [[Production Start]] instructions have details of how to set up dedicated job processors for production environments. To start a background job processor, run the following command:
 
-```
-~/canvas$ bundle exec script/delayed_job run
+```bash
+bundle exec script/delayed_job run
 ```
 
 ## Running Canvas securely locally
