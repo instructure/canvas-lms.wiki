@@ -383,7 +383,7 @@ Installing redis will significantly improve your Canvas performance. For detaile
 brew install redis
 redis-server /usr/local/etc/redis.conf
 echo -e "development:\n  cache_store: redis_cache_store" > config/cache_store.yml
-echo -e "development:\n  servers:\n  - redis://localhost" > config/redis.yml
+echo -e "development:\n  url:\n  - redis://localhost" > config/redis.yml
 ```
 
 On Ubuntu, use the following:
@@ -393,7 +393,7 @@ sudo apt-get update
 sudo apt-get install redis-server
 redis-server
 echo -e "development:\n  cache_store: redis_store" > config/cache_store.yml
-echo -e "development:\n  servers:\n  - redis://localhost" > config/redis.yml
+echo -e "development:\n  url:\n  - redis://localhost" > config/redis.yml
 ```
 
 If you're just looking to try out Canvas, there's some minor configuration tweaks you can make to give yourself a real performance boost. All you need to do is add three lines to a file in your configuration directory. (If you plan on doing Canvas development, you may want to skip this step or only enable class caching, as these settings will require you to restart your server each time you change Ruby or ERB files.)
