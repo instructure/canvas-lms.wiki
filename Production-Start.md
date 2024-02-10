@@ -34,6 +34,12 @@ N.B., if you're running MacOS X and using the excellent [Homebrew](https://githu
 
 Be sure you're running at least Postgres version 12.
 
+After installing Postgres, you will need to set your system username as a postgres superuser. You can do so by running the following commands:
+
+```
+sudo -u postgres createuser $USER
+sudo -u postgres psql -c "alter user $USER with superuser" postgres
+
 ### Running Postgres on a different server
 
 If you are running Postgres on a different server than the server that Canvas will be running on, you'll need to make sure Postgres is listening to connections from foreign clients. You can do this by editing `postgresql.conf` and `pg_hba.conf` as described in [the Postgres documentation](http://www.postgresql.org/docs/current/static/auth-pg-hba-conf.html).
@@ -127,11 +133,6 @@ $ sudo apt-get install nodejs
 $ sudo npm install -g npm@latest
 ```
 
-After installing Postgres, you will need to set your system username as a postgres superuser. You can do so by running the following commands:
-
-```
-sudo -u postgres createuser $USER
-sudo -u postgres psql -c "alter user $USER with superuser" postgres
 ```
 
 ### Mac OS X
