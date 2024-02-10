@@ -134,8 +134,6 @@ $ sudo apt-get install nodejs
 $ sudo npm install -g npm@latest
 ```
 
-```
-
 ### Mac OS X
 
 For OS X, you'll need to install the [Command Line Tools for Xcode](http://developer.apple.com/downloads), and make sure you have Ruby 2.7. You can find out what version of Ruby your Mac came with by running:
