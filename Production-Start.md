@@ -39,6 +39,7 @@ After installing Postgres, you will need to set your system username as a postgr
 ```
 sudo -u postgres createuser $USER
 sudo -u postgres psql -c "alter user $USER with superuser" postgres
+```
 
 ### Running Postgres on a different server
 
