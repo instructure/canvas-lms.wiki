@@ -228,6 +228,14 @@ yarn install --pure-lockfile
 ```
 
 ### Known issues:
+#### **unicode gem**
+
+* If you're on macOS, and hit an error when installing the unicode gem, run gem install like this (see https://github.com/blackwinter/unicode/pull/11):
+
+```bash
+gem install unicode -- --with-cflags="-Wno-incompatible-function-pointer-types"
+```
+
 #### **thrift gem**
 
 * If you're on macOS Mavericks or macOS Yosemite and hit an error with the thrift gem, you might have to set the following bundler flag and then run bundle install again (see https://issues.apache.org/jira/browse/THRIFT-2219):
