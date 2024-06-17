@@ -129,7 +129,7 @@ $ sudo apt-get install ruby3.1 ruby3.1-dev zlib1g-dev libxml2-dev \
 Node.js installation:
 
 ```
-$ curl -sL https://deb.nodesource.com/setup_16.x | sudo -E bash -
+$ curl -sL https://deb.nodesource.com/setup_18.x | sudo -E bash -
 $ sudo apt-get install nodejs
 $ sudo npm install -g npm@latest
 ```
@@ -145,7 +145,7 @@ $ ruby -v
 You also need Postgres and the [xmlsec library](http://www.aleksey.com/xmlsec/) installed. The easiest way to get these is via [homebrew](http://brew.sh/). Once you have homebrew installed, just run:
 
 ```
-$ brew install postgresql@12 nodejs@16 xmlsec1 libyaml
+$ brew install postgresql@12 nodejs@18 xmlsec1 libyaml
 ```
 
 ## Ruby Gems
@@ -156,7 +156,7 @@ Most of Canvas' dependencies are Ruby Gems. Ruby Gems are a Ruby-specific packag
 
 Canvas uses Bundler as an additional layer on top of Ruby Gems to manage versioned dependencies. Bundler is great!
 
-    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.5.9
+    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.5.10
     sysadmin@appserver:/var/canvas$ bundle config set --local path vendor/bundle
     sysadmin@appserver:/var/canvas$ bundle install
 
@@ -164,9 +164,9 @@ Canvas uses Bundler as an additional layer on top of Ruby Gems to manage version
 
 If your on Mac OS X Mavericks, the thrift gem may fail to build due to a [bug concerning xcode](https://issues.apache.org/jira/browse/THRIFT-2219). This can be resolved by running the following:
 
-    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.5.9
+    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.5.10
     sysadmin@appserver:/var/canvas$ bundle config build.thrift --with-cppflags='-D_FORTIFY_SOURCE=0'
-    sysadmin@appserver:/var/canvas$ bundle _2.5.9_ install --path vendor/bundle
+    sysadmin@appserver:/var/canvas$ bundle _2.5.10_ install --path vendor/bundle
 
 ## Yarn Installation
 
@@ -187,7 +187,7 @@ sysadmin@appserver:/var/canvas$ yarn install
 
 Before we set up all the tables in your database, our Rails code depends on a small few configuration files, which ship with good example settings, so, we'll want to set those up quickly. We'll be examining them more shortly. From the root of your Canvas tree, you can pull in the default configuration values like so:
 
-    sysadmin@appserver:/var/canvas$ for config in amazon_s3 database \
+    sysadmin@appserver:/var/canvas$ for config in amazon_s3 database vault_contents \
       delayed_jobs domain file_store outgoing_mail security external_migration; \
       do cp config/$config.yml.example config/$config.yml; done
 
@@ -241,17 +241,6 @@ Once your database is configured, we need to actually fill the database with tab
 
     sysadmin@appserver:/var/canvas$ yarn gulp rev
     sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake db:initial_setup
-
-**Note (2022-Aug-04)**: A few issues exist in the initial setup script that can be worked around using the following commands:
-
-```
-sysadmin@appserver:/var/canvas$ mv db/migrate/20210823222355_change_immersive_reader_allowed_on_to_on.rb .
-sysadmin@appserver:/var/canvas$ mv db/migrate/20210812210129_add_singleton_column.rb db/migrate/20111111214311_add_singleton_column.rb
-sysadmin@appserver:/var/canvas$ yarn gulp rev
-sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake db:initial_setup
-sysadmin@appserver:/var/canvas$ mv 20210823222355_change_immersive_reader_allowed_on_to_on.rb db/migrate/.
-sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake db:migrate
-```
 
 Also note that this initial setup will interactively prompt you to create an administrator account, the name for the default account, and whether to submit usage data to Instructure. The prompts can be "pre-filled" by setting the following environment variables:
 
@@ -529,8 +518,8 @@ Then specify your redis instance information in `redis.yml`, by coping and editi
 
 ```yaml
 production:
-  servers:
-    - redis://localhost
+  uri:
+    - redis://localhost:6379/0
 ```
 
 In our example, redis is running on the same server as Canvas. That's not ideal in a production setup, since Rails and redis are both memory-hungry. Just change 'localhost' to the address of your redis instance server.
