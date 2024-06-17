@@ -518,7 +518,7 @@ Then specify your redis instance information in `redis.yml`, by coping and editi
 
 ```yaml
 production:
-  uri:
+  url:
     - redis://localhost:6379/0
 ```
 
