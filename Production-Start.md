@@ -313,7 +313,7 @@ sysadmin@appserver:/var/canvas$ sudo apt-get install -y dirmngr gnupg apt-transp
 sysadmin@appserver:/var/canvas$ sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 561F9B9CAC40B2F7
 
 # Add our APT repository
-sysadmin@appserver:/var/canvas$ sudo sh -c 'echo deb https://oss-binaries.phusionpassenger.com/apt/passenger focal main > /etc/apt/sources.list.d/passenger.list'
+sysadmin@appserver:/var/canvas$ sudo sh -c 'echo deb https://oss-binaries.phusionpassenger.com/apt/passenger $(lsb_release -cs) main > /etc/apt/sources.list.d/passenger.list'
 sysadmin@appserver:/var/canvas$ sudo apt-get update
 
 # Install Passenger + Apache module
