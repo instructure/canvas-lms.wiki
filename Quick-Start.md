@@ -23,7 +23,7 @@ The [doc/docker directory](https://github.com/instructure/canvas-lms/blob/master
 
 ### Manual Setup
 
-This tutorial is targeting POSIX-based systems like macOS and Linux. This tutorial was written and tested using Ubuntu LTS 20.04 Focal and macOS 13 Ventura. If you have a different system, consider setting up a server or virtual machine running the Ubuntu 
+This tutorial is targeting POSIX-based systems like macOS and Linux. This tutorial was written and tested using Ubuntu LTS 20.04 Focal and macOS 13 Ventura. If you have a different system, consider setting up a server or virtual machine running Ubuntu 
 20.04 LTS. We'll assume you've either done so or are familiar with these working parts enough to do translations yourself.
 
 #### Getting the code
