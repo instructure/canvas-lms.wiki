@@ -22,19 +22,17 @@ For the purposes of this tutorial, we will be referring to the server (possibly 
 
 ## Installing Postgres
 
-Rails, the library Canvas uses, supports many database adapters, but we primarily use Postgres and SQLite (for testing). Since this tutorial is for setting up a production environment, we recommend Postgres.
+Rails, the library Canvas uses, supports many database adapters, but we primarily use PostgreSQL and SQLite (for testing). Since this tutorial is for setting up a production environment, we recommend PostgreSQL.
 
 You can run Postgres on the same server you're going to run Canvas on, or not. It really doesn't matter. Just make sure the server you're running Canvas on can talk to the Postgres database.
+Be sure you're running at least PostgreSQL version 12.
+If PostgreSQL isn't already on the host you are planning on running your database on, if the host is Debian/Ubuntu, then this is as easy as
 
-If Postgres isn't already on the host you are planning on running your database on, if the host is Debian/Ubuntu, then this is as easy as
-
-    sysadmin@dbserver:~$ sudo apt-get install postgresql-12
+    sysadmin@dbserver:~$ sudo apt-get install postgresql-14
 
 N.B., if you're running MacOS X and using the excellent [Homebrew](https://github.com/mxcl/homebrew) tool, then you can just run `brew install postgresql`. Note that you need [Xcode](http://developer.apple.com/tools/xcode/) though.
 
-Be sure you're running at least Postgres version 12.
-
-After installing Postgres, you will need to set your system username as a postgres superuser. You can do so by running the following commands:
+After installing PostgreSQL, you will need to set your system username as a postgres superuser. You can do so by running the following commands:
 
 ```
 sudo -u postgres createuser $USER
@@ -43,11 +41,11 @@ sudo -u postgres psql -c "alter user $USER with superuser" postgres
 
 ### Running Postgres on a different server
 
-If you are running Postgres on a different server than the server that Canvas will be running on, you'll need to make sure Postgres is listening to connections from foreign clients. You can do this by editing `postgresql.conf` and `pg_hba.conf` as described in [the Postgres documentation](http://www.postgresql.org/docs/current/static/auth-pg-hba-conf.html).
+If you are running PostgreSQL on a different server than the server that Canvas will be running on, you'll need to make sure Postgres is listening to connections from foreign clients. You can do this by editing `postgresql.conf` and `pg_hba.conf` as described in [the Postgres documentation](http://www.postgresql.org/docs/current/static/auth-pg-hba-conf.html).
 
-## Configuring Postgres
+## Configuring PostgreSQL
 
-You'll want to set up a Canvas user inside of Postgres. Note that in the below commands, you'll want to replace _localhost_ with the hostname of the server Canvas is running on, if Canvas is running on a different server than Postgres.
+You'll want to set up a Canvas user inside of PostgreSQL. Note that in the below commands, you'll want to replace _localhost_ with the hostname of the server Canvas is running on, if Canvas is running on a different server than PostgreSQL.
 
     # createuser will prompt you for a password for database user
     sysadmin@dbserver:~$ sudo -u postgres createuser canvas --no-createdb \
@@ -104,7 +102,7 @@ As an example:
 
 # Dependency Installation
 
-Canvas now recommends Ruby 3.1, as of the 2021-11-10 release. Ruby 3.1+ support is untested.
+Canvas now recommends min Ruby 3.3.1, as of the 2024-10-09 release. Ruby 3.4+ support is untested.
 
 ## External dependencies
 
@@ -118,10 +116,10 @@ $ sudo add-apt-repository ppa:instructure/ruby
 $ sudo apt-get update
 ```
 
-Now, We install Ruby 3.1 via the following command:
+Now, We install Ruby 3.3 via the following command:
 
 ```
-$ sudo apt-get install ruby3.1 ruby3.1-dev zlib1g-dev libxml2-dev \
+$ sudo apt-get install ruby3.3 ruby3.3-dev zlib1g-dev libxml2-dev \
                        libsqlite3-dev postgresql libpq-dev \
                        libxmlsec1-dev libyaml-dev libidn11-dev curl make g++
 ```
