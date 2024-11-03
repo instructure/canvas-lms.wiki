@@ -134,7 +134,7 @@ $ sudo npm install -g npm@latest
 
 ### Mac OS X
 
-For OS X, you'll need to install the [Command Line Tools for Xcode](http://developer.apple.com/downloads), and make sure you have Ruby 2.7. You can find out what version of Ruby your Mac came with by running:
+For OS X, you'll need to install the [Command Line Tools for Xcode](http://developer.apple.com/downloads), and make sure you have Ruby 3.3.1+. You can find out what version of Ruby your Mac came with by running:
 
 ```
 $ ruby -v
@@ -479,7 +479,7 @@ If you're using Homebrew on Mac OS X, you can install redis by running the comma
 
 For Ubuntu, you can use the redis-server package. However, on trusty, it's not new enough, so you'll want to use a backport PPA to provide it: https://launchpad.net/~chris-lea/+archive/redis-server.
 
-    sysadmin@appserver:/var/canvas$ sudo add-apt-repository ppa:chris-lea/redis-server
+    sysadmin@appserver:/var/canvas$ sudo add-apt-repository ppa:redislabs/redis
     sysadmin@appserver:/var/canvas$ sudo apt-get update
     sysadmin@appserver:/var/canvas$ sudo apt-get install redis-server
 
@@ -515,6 +515,12 @@ Then specify your redis instance information in `redis.yml`, by coping and editi
     sysadmin@appserver:/var/canvas$ sudo chmod 400 config/redis.yml
 
 ```yaml
+test:
+  url:
+    - redis://localhost:6379/2
+development:
+  url:
+    - redis://localhost:6379/1
 production:
   url:
     - redis://localhost:6379/0
@@ -556,7 +562,7 @@ Canvas includes a new rich content editor component to support a consistent edit
 
 # Ready, set, go!
 
-Restart Apache (`sudo /etc/init.d/apache2 restart`), and point your browser to your new Canvas installation! Log in with the administrator credentials you set up during database configuration, and you should be ready to use Canvas.
+Restart Apache (`sudo systemctl restart apache2`), and point your browser to your new Canvas installation! Log in with the administrator credentials you set up during database configuration, and you should be ready to use Canvas.
 
 # Troubleshooting
 
