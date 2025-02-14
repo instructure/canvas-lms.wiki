@@ -46,7 +46,7 @@ If you did not upgrade using Git, you will need to know what files to replace, a
 After upgrading the source make sure to also upgrade all required gems:
 
 ```
-$GEM_HOME/bin/bundle install
+bundle install
 ```
 
 ## Upgrade and Install Node Modules
