@@ -62,13 +62,13 @@ yarn install
 Regardless of how you upgrade your Canvas installation, once you are done, you will need to recompile a number of assets, such as Javascript and CSS files. We provide a tool that can do this for you.
 
 ```
-$GEM_HOME/bin/bundle exec rake canvas:compile_assets
+bundle exec rake canvas:compile_assets
 ```
 
 And if you are in a production environment, you will need to specify that:
 
 ```
-RAILS_ENV=production $GEM_HOME/bin/bundle exec rake canvas:compile_assets
+RAILS_ENV=production bundle exec rake canvas:compile_assets
 ```
 
 Please note that compile_assets may take very long to run, and that at least 8 GB of RAM is recommended for running compile_assets in production.
@@ -78,16 +78,16 @@ Please note that compile_assets may take very long to run, and that at least 8 G
 Often, there is some minor database migration that needs to happen for all of the latest Canvas features to work. There is a built in Rails command to do this:
 
 ```
-$GEM_HOME/bin/bundle exec rake db:migrate
+bundle exec rake db:migrate
 ```
 
 If you are running a production environment, you will probably want to specify that. In addition, to ensure less downtime, you can run "predeploy" migrations (changes to schema required for the new version, but backwards compatible with old, currently running code) separately prior to rolling the code out to your full production environment.
 
 ```
 <from a location with access to the production database, but not currently serving web requests or running jobs>
-RAILS_ENV=production $GEM_HOME/bin/bundle exec rake db:migrate:predeploy
+RAILS_ENV=production bundle exec rake db:migrate:predeploy
 <deploy new code to running web servers and job servers>
-RAILS_ENV=production $GEM_HOME/bin/bundle exec rake db:migrate
+RAILS_ENV=production bundle exec rake db:migrate
 ```
 
 ## Notification types
@@ -95,11 +95,11 @@ RAILS_ENV=production $GEM_HOME/bin/bundle exec rake db:migrate
 Sometimes we add new notification types to Canvas. You can make sure yours are up to date by running:
 
 ```
-$GEM_HOME/bin/bundle exec rake db:load_notifications
+bundle exec rake db:load_notifications
 ```
 
 Again, if you are running a production environment, you will probably want to specify that.
 
 ```
-RAILS_ENV=production $GEM_HOME/bin/bundle exec rake db:load_notifications
+RAILS_ENV=production bundle exec rake db:load_notifications
 ```
