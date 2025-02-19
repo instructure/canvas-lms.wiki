@@ -471,13 +471,13 @@ Below are instructions for setting up redis.
 
 ## Redis
 
-Required version: redis 2.6.x or above.
+Required version: redis 6.x or above.
 
-**Note: Ubuntu installs an older version by default. See http://redis.io/download for instructions on how to manually install redis 2.6.x or above manually or use the PPA below.**
+**Note: Ubuntu installs an older version by default. See http://redis.io/download for instructions on how to manually install redis 6.x or above manually or use the PPA below.**
 
 If you're using Homebrew on Mac OS X, you can install redis by running the command: `brew install redis`.
 
-For Ubuntu, you can use the redis-server package. However, on trusty, it's not new enough, so you'll want to use a backport PPA to provide it: https://launchpad.net/~chris-lea/+archive/redis-server.
+For Ubuntu, you can use the redis-server package.
 
     sysadmin@appserver:/var/canvas$ sudo add-apt-repository ppa:redislabs/redis
     sysadmin@appserver:/var/canvas$ sudo apt-get update
