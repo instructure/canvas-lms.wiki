@@ -162,7 +162,7 @@ Canvas uses Bundler as an additional layer on top of Ruby Gems to manage version
 
 If your on Mac OS X Mavericks, the thrift gem may fail to build due to a [bug concerning xcode](https://issues.apache.org/jira/browse/THRIFT-2219). This can be resolved by running the following:
 
-    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.7.7
+    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.6.7
     sysadmin@appserver:/var/canvas$ bundle config build.thrift --with-cppflags='-D_FORTIFY_SOURCE=0'
     sysadmin@appserver:/var/canvas$ bundle _2.6.7_ install --path vendor/bundle
 
