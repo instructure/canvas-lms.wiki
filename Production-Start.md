@@ -25,7 +25,7 @@ For the purposes of this tutorial, we will be referring to the server (possibly 
 Rails, the library Canvas uses, supports many database adapters, but we primarily use PostgreSQL and SQLite (for testing). Since this tutorial is for setting up a production environment, we recommend PostgreSQL.
 
 You can run Postgres on the same server you're going to run Canvas on, or not. It really doesn't matter. Just make sure the server you're running Canvas on can talk to the Postgres database.
-Be sure you're running at least PostgreSQL version 12.
+Be sure you're running at least PostgreSQL version 14 (it's min required from Canvas release stable/2024-11-20).
 If PostgreSQL isn't already on the host you are planning on running your database on, if the host is Debian/Ubuntu, then this is as easy as
 
     sysadmin@dbserver:~$ sudo apt-get install postgresql-14
@@ -127,7 +127,7 @@ $ sudo apt-get install ruby3.3 ruby3.3-dev zlib1g-dev libxml2-dev \
 Node.js installation:
 
 ```
-$ curl -sL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+$ curl -sL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 $ sudo apt-get install nodejs
 $ sudo npm install -g npm@latest
 ```
@@ -154,7 +154,7 @@ Most of Canvas' dependencies are Ruby Gems. Ruby Gems are a Ruby-specific packag
 
 Canvas uses Bundler as an additional layer on top of Ruby Gems to manage versioned dependencies. Bundler is great!
 
-    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.5.10
+    sysadmin@appserver:/var/canvas$ sudo gem install bundler
     sysadmin@appserver:/var/canvas$ bundle config set --local path vendor/bundle
     sysadmin@appserver:/var/canvas$ bundle install
 
@@ -162,9 +162,9 @@ Canvas uses Bundler as an additional layer on top of Ruby Gems to manage version
 
 If your on Mac OS X Mavericks, the thrift gem may fail to build due to a [bug concerning xcode](https://issues.apache.org/jira/browse/THRIFT-2219). This can be resolved by running the following:
 
-    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.5.10
+    sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.7.7
     sysadmin@appserver:/var/canvas$ bundle config build.thrift --with-cppflags='-D_FORTIFY_SOURCE=0'
-    sysadmin@appserver:/var/canvas$ bundle _2.5.10_ install --path vendor/bundle
+    sysadmin@appserver:/var/canvas$ bundle _2.6.7_ install --path vendor/bundle
 
 ## Yarn Installation
 
