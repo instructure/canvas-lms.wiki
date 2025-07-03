@@ -87,4 +87,4 @@ For more detailed information about setting up Kaltura, please see our [[Kaltura
 - [Set up a developer account with Unsplash](https://unsplash.com/developers)
 - Create an Unsplash API application. Please [follow the instructions](https://unsplash.com/documentation#registering-your-application) to have your application approved. If you make note that your application is an instance of Canvas LMS, our team will expedite the approval.
 - Browse to the Unsplash plugin settings at `http://<your-canvas-domain>/plugins/unsplash`
-- Enter your application Access Key and Secret Key
+- Enter your application Access Key and Secret Keyhttps://docsify-this.net/?basePath=https://raw.githubusercontent.com/paulhibbitts/cmpt-363-222-pages/main&homepage=resources.md&edit-link=https://github.com/paulhibbitts/cmpt-363-222-p
