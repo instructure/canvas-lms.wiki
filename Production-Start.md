@@ -102,8 +102,7 @@ As an example:
 
 # Dependency Installation
 
-Canvas now recommends min Ruby 3.3.1, as of the 2024-10-09 release. Ruby 3.4+ support is untested.
-min Ruby 3.4.1 from release 2025-07-02
+Canvas now recommends min Ruby 3.4.1, as of the 2025-07-02 release. Ruby 3.5+ support is untested.
 
 ## External dependencies
 
@@ -117,10 +116,10 @@ $ sudo add-apt-repository ppa:instructure/ruby
 $ sudo apt-get update
 ```
 
-Now, We install Ruby 3.3 via the following command:
+Now, We install Ruby 3.4 via the following command:
 
 ```
-$ sudo apt-get install ruby3.3 ruby3.3-dev zlib1g-dev libxml2-dev \
+$ sudo apt-get install ruby3.4 ruby3.4-dev zlib1g-dev libxml2-dev \
                        libsqlite3-dev postgresql libpq-dev \
                        libxmlsec1-dev libyaml-dev libidn11-dev curl make g++
 ```
@@ -135,7 +134,7 @@ $ sudo npm install -g npm@latest
 
 ### Mac OS X
 
-For OS X, you'll need to install the [Command Line Tools for Xcode](http://developer.apple.com/downloads), and make sure you have Ruby 3.3.1+. You can find out what version of Ruby your Mac came with by running:
+For OS X, you'll need to install the [Command Line Tools for Xcode](http://developer.apple.com/downloads), and make sure you have Ruby 3.4.1+. You can find out what version of Ruby your Mac came with by running:
 
 ```
 $ ruby -v
