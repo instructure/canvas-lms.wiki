@@ -105,9 +105,9 @@ sysadmin@appserver:~$ cd canvas
 # cd 到 /var目录下执行 
 ```
 
-#### b. 使用压缩包（不要使用）
+#### b. 使用压缩包
 
-你可以根据链接，下载下面的文件：去
+你可以点击下面的链接去下载文件：
 
 - [Canvas Tarball](https://github.com/instructure/canvas-lms/archive/prod.tar.gz)
 - [Canvas Zip](https://github.com/instructure/canvas-lms/archive/prod.zip)
@@ -194,7 +194,7 @@ $ brew install postgresql@12 nodejs@14 xmlsec1
 
 #### 2) Ruby Gems
 
-Canvas 依赖 Ruby Gems。 Ruby Gems是一个特定于 Ruby 的包管理系统，用于正交运行到操作系统包管理系统。
+Canvas 依赖 Ruby Gems。 Ruby Gems是一个特定用于 Ruby的包管理系统，独立于操作系统包管理系统。
 
 #### 3) Bundler和Canvas依赖项
 
@@ -209,7 +209,7 @@ sysadmin@appserver:/var/canvas$ sudo gem install bundler --version 2.2.19
 sysadmin@appserver:/var/canvas$ bundle config mirror.https://rubygems.org https://gems.ruby-china.com
 sysadmin@appserver:/var/canvas$ bundle _2.2.19_ install --path vendor/bundle
 
-# 第二步的速度可能会有点慢，如果断开了的化，就去把缓存文件删除然后再多尝试几次
+# 第二步的速度可能会有点慢，如果断开了的话，就去把缓存文件删除然后再多尝试几次
 # 控制台上出现连续的 Fetching 才是对的,中间断开只要是黄色提示符也没问题，会自重连
 # 最后会出现一些绿色的滚动条目，这样才是正常的
 # 此步骤可能需要科学上网，这是一步很头疼的步骤，做完后请创建虚拟机备份快照
@@ -455,7 +455,7 @@ sysadmin@appserver:/var/canvas$ brew install passenger
 
 ，然后按照说明操作。
 
-一旦你安装了Apache和Passenger，我们将需要设置Apache，Passenger和你的Rails应用程序，以便彼此了解。这将是一个简短的概述，有关更多详细信息，您应该查看[有关设置Apache的乘客文档](http://www.modrails.com/documentation/Users guide Apache.html)。
+一旦你安装了Apache和Passenger，我们将需要设置Apache，Passenger和你的Rails应用程序，以便配合使用。这是一个简短的概述，更多详细信息，您应该查看[有关设置Apache的乘客文档](http://www.modrails.com/documentation/Users guide Apache.html)。
 
 
 
