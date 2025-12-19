@@ -1,3 +1,8 @@
+# Opening Note
+This page contains many grammatical errors. This page was originally only in Chinese, but was translated into English. However, no translation software is perfect, so there are bound to be issues with the result. You can help by editing this page to fix issues.
+
+***
+
 Translator: This page was missing entirely. This is an automatic translation from the Chinese version. May be inaccurate.\\
 
 This article is intended to help you quickly build the development environment of Canvas LMS locally. This environment lacks some features (e.g. [messages are not sent](https://github.com/instructure/canvas-lms/wiki/Quick-Start-(Chinese-Version)#a-note-about-emails), [delayed tasks are not protected](https://github.com/instructure/canvas-lms/wiki/Quick-Start-(Chinese-Version)#a-note-about-long-running-jobs), [appropriate application servers are not provided](https://github.com/instructure/canvas-lms/wiki/Quick-Start-(Chinese-Version)#ready-set-go), and message bus integration is not installed) and are not suitable for production use.
