@@ -6,9 +6,11 @@ If at a later time you do want to migrate from your own installation to Canvas C
 
 ## Installation Guides
 
+### English
 - [[Quick Start]]
-- [Quick Start(中文版)](https://github.com/instructure/canvas-lms/wiki/Quick-Start-(Chinese-Version))
 - [[Production Start]]
+### 中文 (Chinese)
+- [Quick Start(中文版)](https://github.com/instructure/canvas-lms/wiki/Quick-Start-(Chinese-Version))
 - [Production Start(中文版)](https://github.com/instructure/canvas-lms/wiki/Production-Start-(Chinese-Verson))
 
 ## Installation Help
