@@ -12,4 +12,4 @@ Canvas is a modern, open-source [Learning Management System (LMS)](http://en.wik
 - [[Contributing to Canvas]]
 - [[Reporting Issues]]
 - [[Getting Help]]
-- [[FAQ]]
+- [[Frequently Asked Questions (FAQ)]
