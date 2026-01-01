@@ -4,6 +4,8 @@ If you'd like to use Canvas in your own course, or you just want try out Canvas,
 
 If at a later time you do want to migrate from your own installation to Canvas Cloud, or vice versa, you can use the course export and import features to migrate all of your content.
 
+Please note that the English Quick Start page was translated from the original Chinese version. No translation software is perfect, so there are some issues.
+
 ## Installation Guides
 
 ### English
