@@ -1,75 +1,79 @@
-# Opening Note
-This page contains many grammatical errors. This page was originally only in Chinese, but was translated into English. However, no translation software is perfect, so there are bound to be issues with the result. You can help by editing this page to fix issues.
+This guide is intended for those who want to get a version of Canvas LMS running as quickly as possible (e.g. for a development environment). The environment produced by this guide is lacking in several features (e.g. [emails are not sent out](#a-note-about-emails), [delayed jobs are not daemonized](#a-note-about-long-running-jobs), [there is no proper application server provided](#ready-set-go), no message bus integration is installed) and **is not suitable for production use**.
 
-***
+See the [[Production Start]] guide for instructions on standing up a production-ready system.
 
-Translator: This page was missing entirely. This is an automatic translation from the Chinese version. May be inaccurate.
+If you need help installing Canvas or troubleshooting your installation, your best bet is to join the community mailing list or the IRC channel (see the [[Home]] page) and ask specific questions there. It's likely that somebody else has already tackled the same problem. Note that a common category of questions are those that stem from following this guide instead of the [[Production Start]] guide. If you are **sure** that you want to continue with the Quick Start guide, read on.
 
-This article is intended to help you quickly build the development environment of Canvas LMS locally. This environment lacks some features (e.g. [messages are not sent](https://github.com/instructure/canvas-lms/wiki/Quick-Start-(Chinese-Version)#a-note-about-emails), [delayed tasks are not protected](https://github.com/instructure/canvas-lms/wiki/Quick-Start-(Chinese-Version)#a-note-about-long-running-jobs), [appropriate application servers are not provided](https://github.com/instructure/canvas-lms/wiki/Quick-Start-(Chinese-Version)#ready-set-go), and message bus integration is not installed) and are not suitable for production use.
+## Setup
 
-See [the Production Start](https://github.com/instructure/canvas-lms/wiki/Production-Start) guide to build a production environment system.
+### Automated Setup
 
-If you need help during the installation or troubleshooting process, the best way is to join the community mailing list or IRC channel (see [the Home](https://github.com/instructure/canvas-lms/wiki/Home) page) and ask specific questions there. It is likely that others have solved the same problem. Common problem categories are those that arise from following this guide rather than [the Production Start](https://github.com/instructure/canvas-lms/wiki/Production-Start) guide. If you are sure to continue using the Quick Start Guide, keep reading.
-Configuration
-Automatic configuration
+If you are running macOS or Ubuntu, you can clone the repository and run the [docker_dev_setup.sh](https://github.com/instructure/canvas-lms/blob/master/script/docker_dev_setup.sh) script to automatically setup a development environment with [Docker](https://www.docker.com/). It is recommended that you have at least 150GB of available hard drive space, 8GB of RAM, and a quad-core CPU to use this script.
 
-If you are using macOS or Ubuntu, you can clone the repository and run [the docker_dev_setup.sh](https://github.com/instructure/canvas-lms/blob/master/script/docker_dev_setup.sh) script to automatically configure a development environment with [Docker](https://www.docker.com/). It is recommended that you have at least 150GB of hard disk space, 8GB of memory, and a quad-core CPU to use this script.
-```
+```bash
 ./script/docker_dev_setup.sh
 ```
-For some systems, you may need to run the following command first:
-```
+
+for some systems you may need to run the following first:
 export DOCKER_BUILDKIT=0
 export COMPOSE_DOCKER_CLI_BUILD=0
-```
-But if the problem is not caused by a Docker file permissions issue, please do not run these commands.
+.. but do not run this unless the setup script fails with a docker file permission issue.
 
-[The doc/docker directory](https://github.com/instructure/canvas-lms/blob/master/doc/docker/) contains more detailed information about [Canvas development using Docker](https://github.com/instructure/canvas-lms/blob/master/doc/docker/developing_with_docker.md) .
-Manual configuration
+The [doc/docker directory](https://github.com/instructure/canvas-lms/blob/master/doc/docker/) has more detailed information about [using Docker for Canvas Development](https://github.com/instructure/canvas-lms/blob/master/doc/docker/developing_with_docker.md).
 
-This tutorial is aimed at POSIX-based systems such as macOS and Linux. This tutorial was written and tested on Ubuntu LTS 20.04 Focal and macOS 13 Ventura. If you are using another system, consider setting up an environment on a server or virtual machine running Ubuntu 20.04 LTS. We’ll assume that you’ve done so, or that the parts of the work are familiar enough to work on their own.
-Access to source code
+### Manual Setup
 
-There are two main ways to get Canvas source code: git or zip/tar download.
-Use of Git
+This tutorial is targeting POSIX-based systems like macOS and Linux. This tutorial was written and tested using Ubuntu LTS 20.04 Focal and macOS 13 Ventura. If you have a different system, consider setting up a server or virtual machine running Ubuntu 
+20.04 LTS. We'll assume you've either done so or are familiar with these working parts enough to do translations yourself.
 
-If you don't already have [Git](http://git-scm.com/) installed, you can install it on Debian/Ubuntu by running the following command:
-```
+#### Getting the code
+
+There are two primary ways to get a copy of Canvas: git or zip/tar download.
+
+#### Using Git
+
+If you don't already have [Git](http://git-scm.com/), you can install it on Debian/Ubuntu by running
+
+```bash
 sudo apt-get install git
 ```
-When you have Git installed on your system, getting the latest source code for Canvas is as simple as checking out code from a repository, as follows:
-```
-mkdir ~/exempt; cd ~/exempt 
 
+Once you have a copy of Git installed on your system, getting the latest source for Canvas is as simple as checking out code from the repo, like so:
+
+```bash
+mkdir ~/exempt; cd ~/exempt # because the virus scanner is configured to ignore this dir and it makes everything faster
 git clone https://github.com/instructure/canvas-lms.git canvas
-
 cd canvas
-
 git checkout prod
 ```
-Download Zip/Tar
 
-You can also download a tarball or zip file to get the Canvas source code.
+#### Using a Tarball or a Zip Download
 
-* [Canvas Tarball](http://github.com/instructure/canvas-lms/tarball/prod)
-* [Canvas Zip](http://github.com/instructure/canvas-lms/zipball/prod)
+You can also download a tarball or zip file.
 
-Application root directory
+- [Canvas Tarball](http://github.com/instructure/canvas-lms/tarball/prod)
+- [Canvas Zip](http://github.com/instructure/canvas-lms/zipball/prod)
 
-Wherever you look out your code, we’ll call it your application root. The application root directory is a folder containing folders such as apps, config, and script. In this tutorial, we will assume that your application root directory is /home/user/canvas .
-GitHub Codespaces
+#### Application root
 
-If you’re using [GitHub Codespaces beta,](https://github.com/features/codespaces) you can create a Codespaces that will automatically run Canvas for you without having to install anything on your computer, which is useful in situations where you can’t set it up manually. First, you need [fork this repository](https://github.com/instructure/canvas-lms/fork) so that you can create a Codespaces. When you're done, press the "code" button on the repository, select "Open with Codespaces", and create a new Codespaces. GitHub will start building Codespaces for you. On the first run, this can take a minute.
+Wherever you check out the code to, we're going to call that your application root. The application root is the folder that has folders such as _app_, _config_, and _script_. For the purposes of this tutorial, we'll assume your application root is _/home/user/canvas_.
 
-After Codespaces is created, you will need to install dependencies to start installing Canvas. This can be done by running the following command:
-```
+### GitHub Codespaces Setup
+
+If you're in the [GitHub Codespaces beta](https://github.com/features/codespaces), you can create a codespace that runs Canvas for you without having to install anything on your computer, which is useful if you do not have the ability to set it up manually. To start, you will need to [fork this repository](https://github.com/instructure/canvas-lms/fork) so you can create a codespace. Once complete, press the "code" button on the repo, select "Open with Codespaces" and then create a new codespace. GitHub will then start building your codespace for you, which might take a minute the first time.
+
+Once the codespace has been created, you will need to install the dependencies to start installing Canvas. This can be done by running the following commands:
+
+```bash
 sudo apt-get update
 sudo apt-get -y install postgresql-14 zlib1g-dev libldap2-dev libidn11-dev libxml2-dev libsqlite3-dev libpq-dev libyaml-dev libxmlsec1-dev curl build-essential
 ```
-Note: Codespaces may use Node 17+ by default. You can run. nvm installTo use the required versions of node and npm, so that compile_assetsThe script can be successfully completed without error.
 
-When done, then run the following commands (if you want, you can paste them directly into the integrated terminal):
-```
+Note: Codespaces may default to using Node 17+. You can run `nvm install` to use the required version of node and npm for the compile_assets script to complete without errors.
+
+Once that has completed, then run the following commands (you can paste them directly into the integrated terminal if you want to):
+
+```bash
 rvm install "ruby-3.1.0"
 rvm use 3.1.0
 gem install bundler:2.4.19
@@ -89,55 +93,61 @@ export PGHOST=localhost
 /usr/lib/postgresql/14/bin/createdb canvas_development
 bundle exec rails canvas:compile_assets
 bundle exec rails db:initial_setup
-``` 
+```
 
-<!-- Please make sure I have correctly formatted the above code block -->
-Attention:
+**Notes:**
 
-* If the resource compilation fails, you may encounter memory limitations, at which point you may [need to switch to a larger machine type ](https://docs.github.com/en/codespaces/customizing-your-codespace/changing-the-machine-type-for-your-codespace).
-* When these commands are completed, the last command (bundle exec rails db:initial_setupRequires user input to set the login credentials of the administrator user. If no prompt appears, make sure that no errors occur during setup, resulting in dependencies or gems not installed.
+- If asset compilation fails, you may be running into memory limits, in which case you may need to [change to a larger machine type](https://docs.github.com/en/codespaces/customizing-your-codespace/changing-the-machine-type-for-your-codespace).
+- Once these commands are finished, the final command (`bundle exec rails db:initial_setup`) requires user input to setup login credentials for the admin user. If no prompt appears, make sure that errors didn't occur during the setup process that caused dependencies or gems to not install.
 
-When you’re done with these, if you’re using Codespaces through your browser instead of VS Code, you’ll need to make some minor configuration changes. In GitHub Codespaces, go to the Port tab next to the Terminal tab and copy the host of the auto-forward port (should look like ```https://7af34f90-...```). Go to the Codespaces editor. config/domain.yml. . will developmentPartially modified to the following:
+Once you are finished with that, you will need to make some minor configuration changes if you are using Codespaces in a browser, and not via VS Code. Go to the "Ports" tab next to the Terminal tab in GitHub Codespaces and copy the host from the automatically forwarded port (should look like `https://7af34f90-...`). Then, go to `config/domain.yml` in the Codespaces editor. Modify the `development` part to look like this:
 
+```yml
 development:
   # Replace this with the domain your GitHub Codespace is accessible at.
   domain: "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa-3000.apps.codespaces.githubusercontent.com"
-
-Ensure that it does not start with a protocol declaration (```https://```) or end with a slash (```/```). **Ensure that 5432Replaced by 3000. . **This specifies the port you use for the web server.
-
-Next, save your changes to the file and run it. bundle exec rails serverStart your Canvas instance. If everything is normal, you should see the following message:
 ```
- * Listening on http://127.0.0.1:3000
 
-```
-And you can access your instance in your browser by clicking on the “Ports” tab and clicking the Earth icon on the port with “3000”. You should be able to log in and access everything with the credentials you created in the script.
-After the use of the example (it is important to avoid data corruption)
+Make sure that it does not start with `https://` or end with `/`. **Make sure to replace the `5432` with `3000`.** This specifies what port you are using for the web server.
 
-Codespaces expire automatically after 30 minutes, sometimes closing, which can cause the database to remain running when it shut down, causing database corruption. When you are ready, close the database with the following command:
-```
+Then, save your changes to the file and run `bundle exec rails server` to start your Canvas instance. If everything is working, you should see `* Listening on http://127.0.0.1:3000` and be able to access the instance in your browser from clicking on the "Ports" tab and hitting the globe icon on the port with "3000". You should be able to login with the credentials you created in the script and access everything.
+
+#### When you are done using your instance (important to avoid data corruption)
+
+Codespaces automatically expire in 30 minutes, and they will sometimes shutdown, which can cause database corruption if the database is still running when it gets shutdown. Use the following commands to shutdown the database when you are ready to end it:
+
+```bash
 export PGHOST=localhost
 /usr/lib/postgresql/14/bin/pg_ctl stop -D ~/postgresql-data/
 ```
-Then, click on the Settings icon > Command panel in the bottom left corner, and type "Codespaces: Suspend Current Codespace". This will end your session and allow you to exit safely.
-Restarting examples
 
-You can restart your Codespaces instance with the following command:
-```
+Then, press on the Settings icon in the bottom-left > Command Palette and then type in "Codespaces: Suspend Current Codespace". This will end your session and allow you to exit peacefully.
+
+#### Starting it again
+
+To start it again, you need to use the following commands:
+
+```bash
 export PGHOST=localhost
 /usr/lib/postgresql/14/bin/pg_ctl start -D ~/postgresql-data/
 bundle exec rails server
 ```
-This should restart your Canvas instance, provided you log in to GitHub. Your example is now ready for development and testing! You may want to check out all the other parts of this guide, which contain useful information and explains some of the resources that may require additional settings.
-Environmental dependence
 
-Canvas currently requires Ruby 3.1. Ruby 3.2+ is not supported. This information is not accurate, I encountered Gemfile error when using 3.1, and the minimum version required by Gemfile is 3.3.1).
-External dependency
-Debian and Ubuntu
+This should allow you to open your Canvas instance in your browser, provided you are logged in to GitHub while you do it. Your instance is now ready to be used for development and testing! You may want to take a look at all of the other sections in this guide, as they provide useful information that you might use to run tests and use other resources that might require additional setup.
 
-First, we need to install the Ruby libraries and packages that Canvas requires. On Debian/Ubuntu, you need to install some packages. Depending on whether the Ruby version you currently need and whether your Debian/Ubuntu version is available, you may need to take additional steps to install Ruby (for example, using it). rbenvthe Ruby environment manager).
+## Dependency Installation
 
-You can use our PPA to install Ruby: (translator: this PPA is not available, I use rvm installed ruby)
-```
+Canvas currently requires Ruby 3.1. Ruby 3.2+ is not supported.
+
+### External Dependencies
+
+### Debian/Ubuntu
+
+We now need to install the Ruby libraries and packages that Canvas needs. On Debian/Ubuntu, there are a few packages you're going to need to install. Depending on the currently-required version of Ruby and whether it is available from your version of Debian/Ubuntu, additional steps may be required to install Ruby (such as using a Ruby environment manager like `rbenv`).
+
+You can use our PPA to install ruby:
+
+```bash
 sudo apt-get install software-properties-common
 sudo add-apt-repository ppa:instructure/ruby
 sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
@@ -147,8 +157,10 @@ sudo apt-get install ruby3.1 ruby3.1-dev zlib1g-dev libxml2-dev \
                      libsqlite3-dev postgresql-14 libpq-dev \
                      libxmlsec1-dev libyaml-dev curl build-essential
 ```
-[Node.js installation:](https://github.com/instructure/canvas-lms/blob/prod/package.json#L6)
-```
+
+[Node.js installation](https://github.com/instructure/canvas-lms/blob/prod/package.json#L6):
+
+```bash
 sudo apt-get update
 sudo apt-get install -y ca-certificates curl gnupg
 sudo mkdir -p /etc/apt/keyrings
@@ -158,130 +170,170 @@ echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.co
 sudo apt-get update
 sudo apt-get install nodejs -y
 ```
-[Yarn Installation:](https://github.com/instructure/canvas-lms/blob/prod/package.json#L7)
-```
+
+[Yarn installation](https://github.com/instructure/canvas-lms/blob/prod/package.json#L7):
+
+```bash
 curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
 echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
 sudo apt-get update && sudo apt-get install yarn=1.19.1-1
 ```
-After installing Postgres, you need to set your system username to superuser. You can do this by running the following command:
-```
+
+After installing Postgres, you will need to set your system username as a postgres superuser. You can do so by running the following commands:
+
+```bash
 sudo -u postgres createuser $USER
 sudo -u postgres psql -c "alter user $USER with superuser" postgres
 ```
-macOS
 
-For macOS, you need to install [the command line tool for Xcode](http://developer.apple.com/downloads) and make sure that your Ruby version is 3.1. You can view the Ruby version of your Mac that comes with you by running the following command: (Translator's note: If you use a Ruby environment manager such as rvm or rbenv, you can ignore this step and encounter Gemfile reporting error when using 3.1, and the minimum version required by Gemfile is 3.3.1.)
+### macOS
 
-```
+For macOS, you'll need to install the [Command Line Tools for Xcode](http://developer.apple.com/downloads), and make sure you have Ruby 3.1. You can find out what version of Ruby your Mac came with by running:
+
+```bash
 ruby -v
 ```
-You also need to install the Postgres and [xmlsec library.](http://www.aleksey.com/xmlsec/) The easiest way is to install it via [Homebrew](http://brew.sh/). Once you have installed Homebrew (**REQUIRED**, just run:
-```
-brew install postgresql@14 node@16 xmlsec1 libyaml
+
+You also need Postgres and the [xmlsec library](http://www.aleksey.com/xmlsec/) installed. The easiest way to get these is via [homebrew](http://brew.sh/). Once you have homebrew installed, just run:
+
+```bash
+brew install postgresql@14 node@20 xmlsec1 libyaml shared-mime-info
 npm install -g npm@latest
 ```
-Ruby Gems
 
-Most of the Canvas dependencies are Ruby Gems. Ruby Gems is a unique package management system for Ruby that runs orthogonally with the operating system's package management system (without interfering with each other).
-Ruby Bundler
+### Ruby Gems
 
-Canvas uses Bundler as an extra layer for Ruby Gems to manage versioning dependencies. Bundler is great!
+Most of Canvas' dependencies are Ruby Gems. Ruby Gems are a Ruby-specific package management system that operates orthogonally to operating-system package management systems.
+
+### Bundler
+
+Canvas uses Bundler as an additional layer on top of Ruby Gems to manage versioned dependencies. Bundler is great!
 
 You can install Bundler using Ruby Gems:
 
+```bash
 sudo gem install bundler
-
-Canvas Dependence
-
-After you install the Bundler, navigate to the root directory of the Canvas app, and you can use Bundler to install all Canvas dependencies.
 ```
+
+## Canvas Dependencies
+
+Once you have installed Bundler, **please navigate to the Canvas application root**, where you can install all of the Canvas dependencies using Bundler.
+
+```bash
 cd canvas
 bundle install
 yarn install --pure-lockfile
 # Sometimes you have to run this command twice if there is an error
 yarn install --pure-lockfile
 ```
-Known issues:
-Unicode Gem
 
-    If you encounter an error installing unicode gem on macOS, use the following command to install it (see [https://github.com/blackwinter/unicode/pull/11):](https://github.com/blackwinter/unicode/pull/11%EF%BC%89%EF%BC%9A)
-```
+### Known issues:
+#### **unicode gem**
+
+* If you're on macOS, and hit an error when installing the unicode gem, run gem install like this (see https://github.com/blackwinter/unicode/pull/11):
+
+```bash
 gem install unicode -- --with-cflags="-Wno-incompatible-function-pointer-types"
 ```
-Thrift gem
 
-    If you encounter a thrift gem error on macOS Mavericks or macOS Yosemite, set the following bundler parameter and run bundle install again (see [https://issues.apache.org/jira/browse/THIFT-2219):](https://issues.apache.org/jira/browse/THRIFT-2219%EF%BC%89%EF%BC%9A)
+#### **thrift gem**
 
+* If you're on macOS Mavericks or macOS Yosemite and hit an error with the thrift gem, you might have to set the following bundler flag and then run bundle install again (see https://issues.apache.org/jira/browse/THRIFT-2219):
+
+```bash
 bundle config build.thrift --with-cppflags='-D_FORTIFY_SOURCE=0'
+```
 
-    If you encounter a thrift gem error on El Capitan, the error message is similar to the following:
+* If you are on El Capitan and encounter an error with the thrift gem that has something like the following in the text.
 
+```bash
 compact_protocol.c:431:41: error: shifting a negative signed value is undefined [-Werror,-Wshift-negative-value]
+```
 
-Use the following command to install gem, and then proceed to run bundle install.
+Use the following command to install the gem and then continue with another bundle install.
 
+```bash
 gem install thrift -v 0.8.0 -- --with-cppflags=\"-D_FORTIFY_SOURCE=0 -Wno-shift-negative-value\"
+```
 
-This issue comes from the clang update in El Capitan, and some parameters can now cause problems with older versions of thrift during installation.
+The problem is the clang got updated in El Capitan and some of the flags cause problems now on install for the old version of thrift.
 
-    If you are in operation. bundle installThe following errors were encountered:
-
+* If you get the following error during `bundle install`:
+```bash
 An error occurred while installing thrift (0.9.3.0), and Bundler cannot continue.
 Make sure that `gem install thrift -v '0.9.3.0' --source 'https://rubygems.org/'` succeeds before bundling.
-
-Use the following instructions to install separately thriftgem and then re-run bundle install::
-
+```
+Install separately the `thrift` gem using the following command and restart `bundle install`:
+```bash
 gem install thrift -v '0.9.3.0' -- --with-cppflags="-Wno-compound-token-split-by-macro"
+```
 
-And then if bundle installIn Search idnThe library fails, please run. brew install libidn
-Eventmachine gem
+then if `bundle install` fails looking for the `idn` library, `brew install libidn`
 
-    If you encounter an error installing the eventmachine gem, set the following bundler parameter and run bundle install again:
+#### **eventmachine gem**
 
+* If you hit an error with the eventmachine gem, you might have to set the following bundler flag and then run bundle install again:
+
+```bash
 bundle config build.eventmachine --with-cppflags=-I/usr/local/opt/openssl/include
+```
 
-Data initialization
-Canvas Default Configuration
+## Data setup
 
-Before we set up all the tables in the database, our Rails code relies on a few small configuration files that contain good example settings, so we need to set them up quickly. We will discuss them in more detail later. From the Canvas root, you can pull the default configuration value like this:
+### Canvas default configuration
 
+Before we set up all the tables in your database, our Rails code depends on a small few configuration files, which ship with good example settings, so, we'll want to set those up quickly. We'll be examining them more shortly. From the root of your Canvas tree, you can pull in the default configuration values like so:
+
+```bash
 for config in amazon_s3 delayed_jobs domain file_store outgoing_mail security external_migration; \
           do cp -v config/$config.yml.example config/$config.yml; done
-
-Dynamic settings
-
-This configuration file is useful for users who do not want to run the consul cluster in Canvas. Simply provide the configuration data you want the DynamicSettings class to find, and it will use it when a call to the consul data is made. The data should be like the following example, a key to the relevant dataset, and a hash of the key/value pair (not nested):
 ```
+
+### Dynamic settings configuration
+
+This config file is useful if you don't want to run a consul cluster with canvas. Just provide the config data you would like for the DynamicSettings class to find, and it will use it whenever a call for consul data is issued. Data should be shaped like the example below, one key for the related set of data, and a hash of key/value pairs (no nesting)
+
+```bash
 cp config/dynamic_settings.yml.example config/dynamic_settings.yml
 ```
-File generation
 
-Canvas needs to build many static files before it works correctly. You need to operate:
-```
+### File Generation
+
+Canvas needs to build a number of assets before it will work correctly. You will need to run:
+
+```bash
 bundle exec rails canvas:compile_assets
 ```
-Note that npm sometimes tries to open too many files at the same time and there is a problem. If you see it when running npm libuvErrors, please try to increase ulimit. . On macOS, you can ulimit -n 4096Added to ~/.bash_profileor ~/.zsh_profile. .
-Database configuration
 
-Now we need to set up the database configuration. We provided an example file for a quick start, so you just have to copy it. You also need to create two databases. Depending on your operating system (for example, on Linux), you may need to use the postgres user to create the database and configure database.yml to connect with a specific username. For more information about how to do this, see [the Production Start](https://github.com/instructure/canvas-lms/wiki/Production-Start) tutorial. On macOS, your local users will already have permission to create a database, so no special configuration is required. Before, we have added super user permissions to the current user, so we can use the current login user directly.)
-```
+Note that we've seen trouble with npm trying to hold too many files open at once. If you see an error with `libuv` while running npm, try increasing your `ulimit`. To do this in macOS add `ulimit -n 4096` to your `~/.bash_profile` or `~/.zsh_profile`.
+
+### Database configuration
+
+Now we need to set up your database configuration. We have provided a sample file for quickstarts, so you just need to copy it in. You'll also want to create two databases. Depending on your OS (i.e. on Linux), you may need to use a postgres user to create the database, and configure database.yml to use a specific username to connect. See the [[Production Start]] tutorial for details on doing that. On macOS your local user will have permissions to create databases already, so no special configuration is necessary.
+
+```bash
 cp config/database.yml.example config/database.yml
 createdb canvas_development
 ```
-Note: When you install postgres with brew, you may experience problems connecting to the database, and the following errors may occur:
 
+Note: When installing postgres with brew, you may have trouble connecting to the database and you may get an error like:
+
+```bash
 createdb canvas_development
 createdb: could not connect to database postgres: could not connect to server: No such file or directory
     Is the server running locally and accepting
     connections on Unix domain socket "/var/pgsql_socket/.s.PGSQL.5432"?
-
-If you encounter a connection error when you created a database, run the following command and add it to .bash_profile:
 ```
+
+If you get a connection error when creating your databases, run the following and add it to your .bash_profile:
+
+```bash
 export PGHOST=localhost
 ```
-After adding, you may encounter the following errors:
 
+If, after that, you get another error like:
+
+```bash
 createdb canvas_development
 createdb: could not connect to database template1: could not connect to server: Connection refused
     Is the server running on host "localhost" (::1) and accepting
@@ -292,22 +344,28 @@ could not connect to server: Connection refused
 could not connect to server: Connection refused
     Is the server running on host "localhost" (fe80::1) and accepting
     TCP/IP connections on port 5432?
-
-At this point, postgres may not be running, you can start postgres with the following command:
 ```
+
+then postgres may not be running. To start it:
+
+```bash
 initdb /usr/local/var/postgres -E utf8
 pg_ctl -D /usr/local/var/postgres -l /usr/local/var/postgres/server.log start
 ```
-Database Filling
 
-When your database is configured, we need to actually populate the database table and the initial data. You can do this by running our migration and initialization tasks from the application root directory:
-```
+### Database population
+
+Once your database is configured, we need to actually fill the database with tables and initial data. You can do this by running our migration and initialization tasks from your application's root:
+
+```bash
 bundle exec rails db:initial_setup
 ```
-Test database
 
-If you want to test your installation, you also need to create a test database:
-```
+### Test database configuration
+
+If you want to test your installation, you'll also need to create a test database:
+
+```bash
 psql -c 'CREATE USER canvas' -d postgres
 psql -c 'ALTER USER canvas CREATEDB CREATEROLE' -d postgres
 createdb -U canvas canvas_test
@@ -317,66 +375,88 @@ psql -c 'GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO canvas' -d ca
 env RAILS_ENV=test bundle exec rails db:test:reset
 psql -c 'GRANT canvas_readonly_user TO canvas' -d postgres
 ```
-Make sure you can run a spec file (the full package runs for too long):
-```
+
+Make sure you can run a spec file (the full suite takes too long to run locally):
+
+```bash
 bundle exec rspec spec/models/assignment_spec.rb
 ```
-If you encounter a peer authentication failed error for the user "canvas", check out [this gist](https://gist.github.com/AtulKsol/4470d377b448e56468baef85af7fd614) .
-Performance adjustment
+If you get an error about peer authentication failed for user "canvas", go to [this gist](https://gist.github.com/AtulKsol/4470d377b448e56468baef85af7fd614).
 
-Installing Redis will significantly improve the performance of Canvas. For more details, see [Production Start#redis](https://github.com/instructure/canvas-lms/wiki/Production-Start#redis) . On macOS, use the following command:
-```
+## Performance Tweaks
+
+Installing redis will significantly improve your Canvas performance. For detailed instructions, see [[Production Start#redis]]. On macOS, use the following:
+
+```bash
 brew install redis
 redis-server /usr/local/etc/redis.conf
 echo -e "development:\n  cache_store: redis_cache_store" > config/cache_store.yml
 echo -e "development:\n  url:\n  - redis://localhost" > config/redis.yml
 ```
-On Ubuntu, use the following command:
-```
+
+On Ubuntu, use the following:
+
+```bash
 sudo apt-get update
 sudo apt-get install redis-server
 redis-server
 echo -e "development:\n  cache_store: redis_store" > config/cache_store.yml
 echo -e "development:\n  url:\n  - redis://localhost" > config/redis.yml
 ```
-If you just want to try Canvas, there are some small configuration tweaks that allow you to get real performance improvements. You only need to add three lines to a file in the configuration directory. If you’re planning to develop Canvas, you may need to skip this step or only enable class caching, because these settings will require you to restart the server every time you change a Ruby or ERB file.
-```
+
+If you're just looking to try out Canvas, there's some minor configuration tweaks you can make to give yourself a real performance boost. All you need to do is add three lines to a file in your configuration directory. (If you plan on doing Canvas development, you may want to skip this step or only enable class caching, as these settings will require you to restart your server each time you change Ruby or ERB files.)
+
+```bash
 echo -n 'config.cache_classes = true
 config.action_controller.perform_caching = true
 config.action_view.cache_template_loading = true
 ' > config/environments/development-local.rb
 ```
-Note: Using the production environment configuration process (see [Production Start](https://github.com/instructure/canvas-lms/wiki/Production-Start) ) will make your Canvas run faster.
-About the mail
 
-Canvas usually tries to send an email. Using the Quick Start Guide, Mail will be sent directly to Run rails serverThe control panel. If you want to set up the mail that is actually sent to the email address, follow [the Production Start](https://github.com/instructure/canvas-lms/wiki/Production-Start) guide.
-Start-up service
+Please be aware that the instructions described in the [[Production Start]] tutorial will give you a _much_ faster Canvas installation.
 
-Now you just need to start the Canvas server! You need to run the rails server daemon:
-```
+## A note about emails
+
+Canvas will often attempt to send email. With the Quick Start instructions, email will go straight to the console that `rails server` is running on. If you want to set up email that actually goes to email addresses, please follow the [[Production Start]] instructions.
+
+## Ready, Set, Go!
+
+Now you just need to start the Canvas server! You will need to run the _rails server_ daemon:
+
+```bash
 bundle exec rails server
 ```
-Open the browser on the same computer and navigate to http://localhost:3000/ , logging in using the user credentials you set during the database configuration process. If you don't run your browser on the same computer:
-```
+
+Open up a browser on the same computer as the one running the server and navigate to [[http://localhost:3000/]] and log in with the user credentials you set up during database configuration. If you don't have a browser running on the same computer:
+
+```bash
 bundle exec rails server --binding=IPAddress
 ```
-After that, you can connect via the computer's external host name or IP address to visit http://<hostname>:3000/.
-First login
 
-The first time you log in, you need to use it. rails db:initial_setupThe administrator credentials set up during the process are logged in. You should see a prompt on the command line asking you to enter your email and password.
-Tasks for long-term operation
+Then you can connect using the external hostname or IP address of the computer, be going to http://&lt;hostname&gt;:3000/.
 
-Canvas relies heavily on the back-office worker processor to perform tasks that cannot be completed during a web request. [The Production Start](https://github.com/instructure/canvas-lms/wiki/Production-Start) guide contains detailed information on how to set up dedicated job processors for production environments. To start the background job processor, run the following command:
-```
+## Logging in For the First Time
+
+Your username and password will be whatever you set it up to be during the `rails db:initial_setup` step above. (You should have seen a prompt on the command line that asked for your email and password.)
+
+## A note about long-running jobs
+
+Canvas relies heavily on background job processors to perform tasks that take too long to do in-line during a web request. The [[Production Start]] instructions have details of how to set up dedicated job processors for production environments. To start a background job processor, run the following command:
+
+```bash
 bundle exec script/delayed_job run
 ```
-Safely run Canvas locally (https)
 
-Install [puma-dev](https://github.com/puma/puma-dev) and follow the settings instructions. In the~/.powconfigIn the meantime, addexport THEADS=1. . In Canvas domain.yml, add under the development section ssl: true. . In session_store.yml , add under the development section secure: true. .
+## Running Canvas securely locally
 
-Set up puma-dev with launchctl on macOS: launchctl load ~/Library/LaunchAgents/io.puma.dev.plist. . You can pass. tail log/development.logThe logs in to view the server log. You can accept the certificate by opening Keychain Access and moving the Puma-dev CA to the System.
-Question investigation
+Install [puma-dev](//github.com/puma/puma-dev) and follow the set up instructions. Add `export THEADS=1` to ~/.powconfig. In Canvas, in domain.yml add `ssl: true` under the development section. In session_store.yml under development, add `secure: true`.
 
-We have a full page that lists the frequently asked questions about troubleshooting Canvas installations. Please check out our [Troubleshooting](https://github.com/instructure/canvas-lms/wiki/Troubleshooting) page.
-Production Environment Configuration
-The above instructions are designed to give you a quick understanding of Canvas. If you want to actually set up a Canvas instance of a production environment, read [the Production Start](https://github.com/instructure/canvas-lms/wiki/Production-Start) page.
+To start for Mac, set up puma-dev in launchctl `launchctl load ~/Library/LaunchAgents/io.puma.dev.plist`. You can view server logs by tailing the logs in `log/development.log`. You can have the certificates accepted by opening Keychain Access, and move the Puma-dev CA to System.
+
+## Troubleshooting
+
+We have a full page of frequently asked questions about troubleshooting your Canvas installation. See our [[Troubleshooting]] page.
+
+## Production ready configuration
+
+These instructions were meant to give you a taste of Canvas. If you want to actually set up a production ready Canvas instance, please read the [[Production Start]] page.
