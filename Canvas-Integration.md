@@ -55,7 +55,7 @@ You will need an account either at [Kaltura.com](http://www.kaltura.com) or with
 
 For more detailed information about setting up Kaltura, please see our [[Kaltura setup instructions]]. Instructure uses a slightly tweaked version of Kaltura v3 available [here](https://s3.amazonaws.com/instructure-kaltura/kalturaCE_v3.0.0-instructure.tar.gz).
 
-### Linked In
+### LinkedIn
 
 - [Set up a developer accounts with LinkedIn](https://www.linkedin.com/secure/developer) and get your developer API key and secret key. You'll need to fill out the details of your integration. You don't need to enter an _OAuth Redirect URL_.
 - Browse to the LinkedIn plugin settings at `http://<your-canvas-domain>/plugins/linked_in`
