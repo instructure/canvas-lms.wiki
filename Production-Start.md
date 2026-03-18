@@ -264,7 +264,7 @@ Canvas needs to build a number of assets before it will work correctly. First, c
 
 Then will need to run:
 
-    sysadmin@appserver:/var/canvas$ RAILS_ENV=production bundle exec rake canvas:compile_assets
+    sysadmin@appserver:/var/canvas$ RAILS_ENV=production SASS_STYLE=compressed bundle exec rake canvas:compile_assets
     sysadmin@appserver:/var/canvas$ chown -R canvasuser public/dist/brandable_css
 
 **Subsequent Updates** (NOT NEEDED FOR INITIAL DEPLOY)
