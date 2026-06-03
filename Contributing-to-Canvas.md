@@ -9,7 +9,7 @@ If you would like to contribute a translation change, please submit it through o
 ## Contributor Guidelines
 
 - [[Coding Guidelines]]
-- [[Style Guides|Code-Styleguides]]
+- [[Style Guidelines|Code-Styleguides]]
 - [[Reporting Issues]]
 
 See [CONTRIBUTING.md](https://github.com/instructure/canvas-lms/blob/master/CONTRIBUTING.md) and [[FAQ]] for additional details about contributing.
